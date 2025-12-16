@@ -3,14 +3,16 @@
 - [ ] 1. Git Repository Setup and Automation
 
 
-  - [-] 1.1 Initialize git repository and create initial commit
+  - [x] 1.1 Initialize git repository and create initial commit
+
 
     - Set up .gitignore file for Next.js project
     - Create initial commit with current project state
     - Configure git user settings if needed
     - _Requirements: 2.1, 2.2_
 
-  - [ ] 1.2 Set up automated git hooks for task completion
+  - [-] 1.2 Set up automated git hooks for task completion
+
     - Create git hooks that automatically commit changes after task completion
     - Set up commit message templates that reference completed tasks
     - Configure automatic staging of relevant files
