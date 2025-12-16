@@ -3,6 +3,7 @@
 import { motion } from 'framer-motion'
 import { useState } from 'react'
 import { Mail, Phone, MapPin, Clock, Send } from 'lucide-react'
+import Breadcrumb from '@/components/Breadcrumb'
 
 export default function Contact() {
   const [formData, setFormData] = useState({
@@ -28,6 +29,11 @@ export default function Contact() {
 
   return (
     <div className="bg-white">
+      {/* Breadcrumb */}
+      <div className="mx-auto max-w-7xl px-6 pt-8 lg:px-8">
+        <Breadcrumb />
+      </div>
+      
       <div className="mx-auto max-w-7xl px-6 py-24 sm:py-32 lg:px-8">
         <div className="mx-auto max-w-2xl text-center">
           <h1 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">

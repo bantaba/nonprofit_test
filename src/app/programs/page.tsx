@@ -2,6 +2,8 @@
 
 import { motion } from 'framer-motion'
 import { GraduationCap, Home, Utensils, Heart, Users, Calendar, MapPin } from 'lucide-react'
+import Breadcrumb from '@/components/Breadcrumb'
+import RelatedContent from '@/components/RelatedContent'
 
 const programs = [
   {
@@ -73,6 +75,11 @@ const programs = [
 export default function Programs() {
   return (
     <div className="bg-white">
+      {/* Breadcrumb */}
+      <div className="mx-auto max-w-7xl px-6 pt-8 lg:px-8">
+        <Breadcrumb />
+      </div>
+      
       {/* Hero section */}
       <div className="relative isolate px-6 pt-14 lg:px-8">
         <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
@@ -165,6 +172,43 @@ export default function Programs() {
           ))}
         </div>
       </div>
+
+      {/* Related Content */}
+      <RelatedContent
+        title="Success Stories & Impact"
+        items={[
+          {
+            id: '1',
+            title: 'Sarah Johnson - Education Success Story',
+            description: 'How our education program helped Sarah achieve her college dreams and pursue social work.',
+            href: '/testimonials#sarah',
+            category: 'Testimonials',
+            type: 'testimonial',
+            readTime: '3 min read',
+            image: 'https://images.unsplash.com/photo-1494790108755-2616b612b786?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80'
+          },
+          {
+            id: '2',
+            title: 'Michael Chen - Housing Stability',
+            description: 'A family\'s journey from homelessness to stability through our housing assistance program.',
+            href: '/testimonials#michael',
+            category: 'Testimonials',
+            type: 'testimonial',
+            readTime: '4 min read',
+            image: 'https://images.unsplash.com/photo-1519244703995-f4e0f30006d5?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80'
+          },
+          {
+            id: '3',
+            title: 'Community Outreach Expansion',
+            description: 'We\'re expanding our community outreach programs to serve more families in need.',
+            href: '/announcements#outreach',
+            category: 'Announcements',
+            type: 'announcement',
+            readTime: '2 min read',
+            image: 'https://images.unsplash.com/photo-1559027615-cd4628902d4a?ixlib=rb-1.2.1&auto=format&fit=crop&w=400&q=80'
+          }
+        ]}
+      />
 
       {/* CTA section */}
       <div className="bg-gray-50">

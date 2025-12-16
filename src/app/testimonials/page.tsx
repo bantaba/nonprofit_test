@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { Star, Quote } from 'lucide-react'
+import Breadcrumb from '@/components/Breadcrumb'
 
 const testimonials = [
   {
@@ -81,6 +82,11 @@ const testimonials = [
 export default function Testimonials() {
   return (
     <div className="bg-white">
+      {/* Breadcrumb */}
+      <div className="mx-auto max-w-7xl px-6 pt-8 lg:px-8">
+        <Breadcrumb />
+      </div>
+      
       {/* Hero section */}
       <div className="relative isolate px-6 pt-14 lg:px-8">
         <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
