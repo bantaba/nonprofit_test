@@ -1,45 +1,71 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import Link from 'next/link'
 import { GraduationCap, Home, Utensils, Heart, ArrowRight } from 'lucide-react'
+import { Button, Container } from '@/components/ui'
+import { animationVariants } from '@/lib/utils'
+import { BaseComponentProps, Program } from '@/types'
 
-const programs = [
+const defaultPrograms: Program[] = [
   {
+    id: 'education-support',
     name: 'Education Support',
     description: 'Providing educational resources and scholarships to underserved communities.',
     icon: GraduationCap,
     color: 'bg-blue-500',
+    category: 'education'
   },
   {
+    id: 'housing-assistance',
     name: 'Housing Assistance',
     description: 'Helping families find safe, affordable housing solutions.',
     icon: Home,
     color: 'bg-green-500',
+    category: 'housing'
   },
   {
+    id: 'food-security',
     name: 'Food Security',
     description: 'Ensuring access to nutritious meals for those in need.',
     icon: Utensils,
     color: 'bg-orange-500',
+    category: 'food'
   },
   {
+    id: 'healthcare-access',
     name: 'Healthcare Access',
     description: 'Connecting communities with essential healthcare services.',
     icon: Heart,
     color: 'bg-red-500',
+    category: 'healthcare'
   },
-]
+];
 
-export default function ProgramsPreview() {
+interface ProgramsPreviewProps extends BaseComponentProps {
+  title?: string;
+  description?: string;
+  programs?: Program[];
+  showViewAllButton?: boolean;
+}
+
+/**
+ * Programs preview section with customizable content and program list
+ */
+export default function ProgramsPreview({
+  title = "Our Programs",
+  description = "We focus on four key areas to create sustainable impact in communities.",
+  programs = defaultPrograms,
+  showViewAllButton = true,
+  className
+}: ProgramsPreviewProps) {
   return (
-    <div className="mx-auto max-w-7xl px-6 lg:px-8">
+    <Container className={className}>
       <div className="mx-auto max-w-2xl text-center">
         <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-          Our Programs
+          {title}
         </h2>
         <p className="mt-4 text-lg leading-8 text-gray-600">
-          We focus on four key areas to create sustainable impact in communities.
+          {description}
         </p>
       </div>
       
@@ -47,7 +73,7 @@ export default function ProgramsPreview() {
         <dl className="grid max-w-xl grid-cols-1 gap-x-8 gap-y-16 lg:max-w-none lg:grid-cols-2">
           {programs.map((program, index) => (
             <motion.div
-              key={program.name}
+              key={program.id}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: index * 0.1 }}
@@ -63,12 +89,14 @@ export default function ProgramsPreview() {
               <dd className="mt-4 flex flex-auto flex-col text-base leading-7 text-gray-600">
                 <p className="flex-auto">{program.description}</p>
                 <p className="mt-6">
-                  <Link
+                  <Button
                     href="/programs"
-                    className="text-sm font-semibold leading-6 text-primary-600 hover:text-primary-500 flex items-center gap-1"
+                    variant="ghost"
+                    size="sm"
+                    className="justify-start p-0 h-auto text-primary-600 hover:text-primary-500"
                   >
                     Learn more <ArrowRight className="h-4 w-4" />
-                  </Link>
+                  </Button>
                 </p>
               </dd>
             </motion.div>
@@ -76,20 +104,19 @@ export default function ProgramsPreview() {
         </dl>
       </div>
       
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.6, delay: 0.4 }}
-        viewport={{ once: true }}
-        className="mt-16 text-center"
-      >
-        <Link
-          href="/programs"
-          className="rounded-md bg-primary-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 transition-colors"
+      {showViewAllButton && (
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
+          viewport={{ once: true }}
+          className="mt-16 text-center"
         >
-          View All Programs
-        </Link>
-      </motion.div>
-    </div>
+          <Button href="/programs" variant="primary">
+            View All Programs
+          </Button>
+        </motion.div>
+      )}
+    </Container>
   )
 }

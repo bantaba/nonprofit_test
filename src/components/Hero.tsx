@@ -1,10 +1,57 @@
 'use client'
 
 import { motion } from 'framer-motion'
-import Link from 'next/link'
 import { ArrowRight, Users, Heart, Target } from 'lucide-react'
+import { Button, Container } from '@/components/ui'
+import { animationVariants } from '@/lib/utils'
+import { BaseComponentProps, StatItem } from '@/types'
 
-export default function Hero() {
+interface HeroProps extends BaseComponentProps {
+  title?: string;
+  subtitle?: string;
+  description?: string;
+  primaryButtonText?: string;
+  primaryButtonHref?: string;
+  secondaryButtonText?: string;
+  secondaryButtonHref?: string;
+  stats?: StatItem[];
+}
+
+const defaultStats: StatItem[] = [
+  {
+    label: 'People Helped',
+    value: '10,000+',
+    icon: Users,
+    description: 'Individuals and families supported'
+  },
+  {
+    label: 'Active Programs',
+    value: '25+',
+    icon: Heart,
+    description: 'Ongoing community initiatives'
+  },
+  {
+    label: 'Communities Served',
+    value: '50+',
+    icon: Target,
+    description: 'Local and international locations'
+  }
+];
+
+/**
+ * Hero section component with customizable content and statistics
+ */
+export default function Hero({
+  title = "Making a Difference in",
+  subtitle = "Communities",
+  description = "The Welfare Team Inc is dedicated to improving lives through innovative programs, community outreach, and sustainable initiatives that create lasting positive impact.",
+  primaryButtonText = "Explore Programs",
+  primaryButtonHref = "/programs",
+  secondaryButtonText = "Learn more",
+  secondaryButtonHref = "/about",
+  stats = defaultStats,
+  className
+}: HeroProps) {
   return (
     <div className="relative isolate px-6 pt-14 lg:px-8">
       <div
@@ -23,13 +70,11 @@ export default function Hero() {
       <div className="mx-auto max-w-2xl py-32 sm:py-48 lg:py-56">
         <div className="text-center">
           <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
+            {...animationVariants.fadeInUp}
             className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl"
           >
-            Making a Difference in{' '}
-            <span className="text-primary-600">Communities</span>
+            {title}{' '}
+            <span className="text-primary-600">{subtitle}</span>
           </motion.h1>
           
           <motion.p
@@ -38,8 +83,7 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 text-lg leading-8 text-gray-600"
           >
-            The Welfare Team Inc is dedicated to improving lives through innovative programs, 
-            community outreach, and sustainable initiatives that create lasting positive impact.
+            {description}
           </motion.p>
           
           <motion.div
@@ -48,31 +92,25 @@ export default function Hero() {
             transition={{ duration: 0.6, delay: 0.4 }}
             className="mt-10 flex items-center justify-center gap-x-6"
           >
-            <Link
-              href="/programs"
-              className="rounded-md bg-primary-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 transition-all duration-200 flex items-center gap-2"
-            >
-              Explore Programs
+            <Button href={primaryButtonHref} variant="primary">
+              {primaryButtonText}
               <ArrowRight className="h-4 w-4" />
-            </Link>
-            <Link
-              href="/about"
-              className="text-sm font-semibold leading-6 text-gray-900 hover:text-primary-600 transition-colors"
-            >
-              Learn more <span aria-hidden="true">→</span>
-            </Link>
+            </Button>
+            <Button href={secondaryButtonHref} variant="ghost">
+              {secondaryButtonText} <span aria-hidden="true">→</span>
+            </Button>
           </motion.div>
         </div>
       </div>
       
       {/* Stats Section */}
-      <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.6 }}
-        className="mx-auto max-w-7xl px-6 lg:px-8 pb-24"
-      >
-        <div className="mx-auto max-w-2xl lg:max-w-none">
+      <Container className="pb-24">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.6 }}
+          className="mx-auto max-w-2xl lg:max-w-none"
+        >
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
               Our Impact
@@ -82,30 +120,23 @@ export default function Hero() {
             </p>
           </div>
           <dl className="mt-16 grid grid-cols-1 gap-0.5 overflow-hidden rounded-2xl text-center sm:grid-cols-2 lg:grid-cols-3">
-            <div className="flex flex-col bg-gray-400/5 p-8">
-              <dt className="text-sm font-semibold leading-6 text-gray-600 flex items-center justify-center gap-2">
-                <Users className="h-5 w-5 text-primary-600" />
-                People Helped
-              </dt>
-              <dd className="order-first text-3xl font-bold tracking-tight text-gray-900">10,000+</dd>
-            </div>
-            <div className="flex flex-col bg-gray-400/5 p-8">
-              <dt className="text-sm font-semibold leading-6 text-gray-600 flex items-center justify-center gap-2">
-                <Heart className="h-5 w-5 text-primary-600" />
-                Active Programs
-              </dt>
-              <dd className="order-first text-3xl font-bold tracking-tight text-gray-900">25+</dd>
-            </div>
-            <div className="flex flex-col bg-gray-400/5 p-8">
-              <dt className="text-sm font-semibold leading-6 text-gray-600 flex items-center justify-center gap-2">
-                <Target className="h-5 w-5 text-primary-600" />
-                Communities Served
-              </dt>
-              <dd className="order-first text-3xl font-bold tracking-tight text-gray-900">50+</dd>
-            </div>
+            {stats.map((stat, index) => (
+              <div key={stat.label} className="flex flex-col bg-gray-400/5 p-8">
+                <dt className="text-sm font-semibold leading-6 text-gray-600 flex items-center justify-center gap-2">
+                  {stat.icon && <stat.icon className="h-5 w-5 text-primary-600" />}
+                  {stat.label}
+                </dt>
+                <dd className="order-first text-3xl font-bold tracking-tight text-gray-900">
+                  {stat.value}
+                </dd>
+                {stat.description && (
+                  <p className="mt-2 text-xs text-gray-500">{stat.description}</p>
+                )}
+              </div>
+            ))}
           </dl>
-        </div>
-      </motion.div>
+        </motion.div>
+      </Container>
       
       <div
         className="absolute inset-x-0 top-[calc(100%-13rem)] -z-10 transform-gpu overflow-hidden blur-3xl sm:top-[calc(100%-30rem)]"

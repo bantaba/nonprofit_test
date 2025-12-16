@@ -4,26 +4,56 @@ import { useState } from 'react'
 import Link from 'next/link'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Heart } from 'lucide-react'
+import { Button } from '@/components/ui'
+import { BaseComponentProps, NavigationItem } from '@/types'
 
-const navigation = [
+const defaultNavigation: NavigationItem[] = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Programs', href: '/programs' },
   { name: 'Announcements', href: '/announcements' },
   { name: 'Testimonials', href: '/testimonials' },
   { name: 'Contact', href: '/contact' },
-]
+];
 
-export default function Navbar() {
+interface NavbarProps extends BaseComponentProps {
+  navigation?: NavigationItem[];
+  logo?: {
+    text: string;
+    href: string;
+    icon?: React.ComponentType<{ className?: string }>;
+  };
+  ctaButton?: {
+    text: string;
+    href: string;
+  };
+}
+
+/**
+ * Navigation bar component with responsive mobile menu and customizable content
+ */
+export default function Navbar({
+  navigation = defaultNavigation,
+  logo = {
+    text: "The Welfare Team",
+    href: "/",
+    icon: Heart
+  },
+  ctaButton = {
+    text: "Get Involved",
+    href: "/contact"
+  },
+  className
+}: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50">
       <nav className="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8" aria-label="Global">
         <div className="flex lg:flex-1">
-          <Link href="/" className="-m-1.5 p-1.5 flex items-center space-x-2">
-            <Heart className="h-8 w-8 text-primary-600" />
-            <span className="text-xl font-bold text-gray-900">The Welfare Team</span>
+          <Link href={logo.href} className="-m-1.5 p-1.5 flex items-center space-x-2">
+            {logo.icon && <logo.icon className="h-8 w-8 text-primary-600" />}
+            <span className="text-xl font-bold text-gray-900">{logo.text}</span>
           </Link>
         </div>
         
@@ -51,12 +81,9 @@ export default function Navbar() {
         </div>
         
         <div className="hidden lg:flex lg:flex-1 lg:justify-end">
-          <Link
-            href="/contact"
-            className="rounded-md bg-primary-600 px-3.5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-primary-500 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 transition-colors"
-          >
-            Get Involved
-          </Link>
+          <Button href={ctaButton.href} variant="primary">
+            {ctaButton.text}
+          </Button>
         </div>
       </nav>
       
@@ -79,9 +106,9 @@ export default function Navbar() {
               className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10"
             >
               <div className="flex items-center justify-between">
-                <Link href="/" className="-m-1.5 p-1.5 flex items-center space-x-2">
-                  <Heart className="h-8 w-8 text-primary-600" />
-                  <span className="text-xl font-bold text-gray-900">The Welfare Team</span>
+                <Link href={logo.href} className="-m-1.5 p-1.5 flex items-center space-x-2">
+                  {logo.icon && <logo.icon className="h-8 w-8 text-primary-600" />}
+                  <span className="text-xl font-bold text-gray-900">{logo.text}</span>
                 </Link>
                 <button
                   type="button"
@@ -108,11 +135,11 @@ export default function Navbar() {
                   </div>
                   <div className="py-6">
                     <Link
-                      href="/contact"
+                      href={ctaButton.href}
                       className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                       onClick={() => setMobileMenuOpen(false)}
                     >
-                      Get Involved
+                      {ctaButton.text}
                     </Link>
                   </div>
                 </div>
