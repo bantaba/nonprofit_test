@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Heart } from 'lucide-react'
 import { Button } from '@/components/ui'
+import { QuickContact } from '@/components/ContactInfo'
 import { BaseComponentProps, NavigationItem } from '@/types'
 
 const defaultNavigation: NavigationItem[] = [
@@ -98,7 +99,12 @@ export default function Navbar({
           })}
         </div>
         
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end">
+        <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:space-x-6">
+          <QuickContact 
+            phone="(555) 123-4567" 
+            email="info@thewelfareteaminc.org"
+            className="mr-4"
+          />
           <Button href={ctaButton.href} variant="primary">
             {ctaButton.text}
           </Button>

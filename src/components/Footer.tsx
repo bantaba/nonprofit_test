@@ -4,6 +4,7 @@ import Link from 'next/link'
 import { Heart, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react'
 import { Container } from '@/components/ui'
 import { formatPhoneNumber } from '@/lib/utils'
+import { QuickContact } from '@/components/ContactInfo'
 import { BaseComponentProps, NavigationItem, SocialLink, ContactInfo } from '@/types'
 
 const defaultNavigation: NavigationItem[] = [
