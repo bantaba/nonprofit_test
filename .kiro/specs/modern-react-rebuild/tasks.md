@@ -11,6 +11,7 @@
     - Create git hooks that automatically commit changes after task completion
     - Set up commit message templates that reference completed tasks
     - Configure automatic staging of relevant files
+    - Usage: Run `.kiro/hooks/post-task-commit.bat "Task X.Y Complete: Description"` after each task
     - _Requirements: 2.2, 6.1_
 
 - [ ] 2. Content Migration and Analysis
