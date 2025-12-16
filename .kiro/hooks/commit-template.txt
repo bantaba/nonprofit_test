@@ -1,0 +1,8 @@
+Task X.Y Complete: [Brief description of what was implemented]
+
+# Detailed description (optional):
+# - What was changed
+# - Why it was changed
+# - Any important notes
+
+# Requirements addressed: X.Y, X.Z
