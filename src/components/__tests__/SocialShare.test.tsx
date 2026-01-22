@@ -48,12 +48,18 @@ describe('SocialShare Property-Based Tests', () => {
           description: fc.string({ maxLength: 200 }),
           hashtags: fc.array(fc.string({ minLength: 1, maxLength: 20 }), { maxLength: 5 })
         }),
-        (props) => {
+        async (props) => {
           const { unmount } = render(<SocialShare {...props} />)
           
-          // Click to open share menu
-          const shareButton = screen.getByLabelText('Share content')
+          // Click to open share menu - use getAllByLabelText to handle multiple elements
+          const shareButtons = screen.getAllByLabelText('Share content')
+          const shareButton = shareButtons[0] // Use the first one
           fireEvent.click(shareButton)
+          
+          // Wait for the menu to appear
+          await waitFor(() => {
+            expect(screen.getByText('Share on Facebook')).toBeInTheDocument()
+          })
           
           // Verify all social platform buttons are present
           expect(screen.getByText('Share on Facebook')).toBeInTheDocument()
@@ -91,11 +97,16 @@ describe('SocialShare Property-Based Tests', () => {
         async (url, title) => {
           const { unmount } = render(<SocialShare url={url} title={title} />)
           
-          // Click to open share menu
-          const shareButton = screen.getByLabelText('Share content')
+          // Click to open share menu - use getAllByLabelText to handle multiple elements
+          const shareButtons = screen.getAllByLabelText('Share content')
+          const shareButton = shareButtons[0] // Use the first one
           fireEvent.click(shareButton)
           
-          // Click copy link button
+          // Wait for the menu to appear and then click copy link button
+          await waitFor(() => {
+            expect(screen.getByText('Copy Link')).toBeInTheDocument()
+          })
+          
           const copyButton = screen.getByText('Copy Link')
           fireEvent.click(copyButton)
           
@@ -157,7 +168,8 @@ describe('SocialShare Property-Based Tests', () => {
         (size, url, title) => {
           const { unmount } = render(<SocialShare url={url} title={title} size={size} />)
           
-          const shareButton = screen.getByLabelText('Share content')
+          const shareButtons = screen.getAllByLabelText('Share content')
+          const shareButton = shareButtons[0] // Use the first one
           
           // Verify button has appropriate size classes
           const expectedSizeClass = size === 'sm' ? 'w-8 h-8' : 
@@ -178,14 +190,19 @@ describe('SocialShare Property-Based Tests', () => {
         fc.webUrl(),
         fc.string({ minLength: 1, maxLength: 100 }),
         fc.array(fc.string({ minLength: 1, maxLength: 15 }).filter(s => /^[a-zA-Z0-9_]+$/.test(s)), { minLength: 1, maxLength: 3 }),
-        (url, title, hashtags) => {
+        async (url, title, hashtags) => {
           const { unmount } = render(<SocialShare url={url} title={title} hashtags={hashtags} />)
           
           // Click to open share menu
-          const shareButton = screen.getByLabelText('Share content')
+          const shareButtons = screen.getAllByLabelText('Share content')
+          const shareButton = shareButtons[0] // Use the first one
           fireEvent.click(shareButton)
           
-          // Click Twitter share button
+          // Wait for the menu to appear and then click Twitter share button
+          await waitFor(() => {
+            expect(screen.getByText('Share on Twitter')).toBeInTheDocument()
+          })
+          
           const twitterButton = screen.getByText('Share on Twitter')
           fireEvent.click(twitterButton)
           
