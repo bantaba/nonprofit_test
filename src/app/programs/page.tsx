@@ -4,6 +4,11 @@ import { motion } from 'framer-motion'
 import { GraduationCap, Home, Utensils, Heart, Users, Calendar, MapPin } from 'lucide-react'
 import Breadcrumb from '@/components/Breadcrumb'
 import RelatedContent from '@/components/RelatedContent'
+import SocialShare from '@/components/SocialShare'
+import ImpactMetrics from '@/components/ImpactMetrics'
+import ProgramOutcomes from '@/components/ProgramOutcomes'
+import CaseStudies from '@/components/CaseStudies'
+import { generateShareableUrl } from '@/lib/metadata'
 
 const programs = [
   {
@@ -119,13 +124,24 @@ export default function Programs() {
             >
               <div className="lg:grid lg:grid-cols-12 lg:gap-x-8 lg:gap-y-20">
                 <div className="relative z-10 mx-auto max-w-2xl lg:col-span-7 lg:max-w-none lg:pt-6 xl:col-span-6">
-                  <div className="flex items-center gap-x-3 mb-6">
-                    <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${program.color}`}>
-                      <program.icon className="h-8 w-8 text-white" aria-hidden="true" />
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="flex items-center gap-x-3">
+                      <div className={`flex h-12 w-12 items-center justify-center rounded-lg ${program.color}`}>
+                        <program.icon className="h-8 w-8 text-white" aria-hidden="true" />
+                      </div>
+                      <h2 className="text-3xl font-bold tracking-tight text-gray-900">
+                        {program.name}
+                      </h2>
                     </div>
-                    <h2 className="text-3xl font-bold tracking-tight text-gray-900">
-                      {program.name}
-                    </h2>
+                    <SocialShare
+                      url={generateShareableUrl(`/programs/${program.id}`, {
+                        utm_campaign: 'program_share',
+                        utm_content: program.id.toString()
+                      })}
+                      title={`${program.name} - The Welfare Team`}
+                      description={program.description}
+                      hashtags={['WelfareTeam', 'CommunityPrograms', program.name.replace(/\s+/g, '')]}
+                    />
                   </div>
                   
                   <p className="text-lg leading-8 text-gray-600 mb-8">
@@ -172,6 +188,25 @@ export default function Programs() {
           ))}
         </div>
       </div>
+
+      {/* Impact Metrics */}
+      <ImpactMetrics 
+        title="Program Impact Overview"
+        subtitle="Key metrics demonstrating the effectiveness of our community programs"
+        className="py-24" 
+      />
+
+      {/* Program Outcomes */}
+      <ProgramOutcomes 
+        title="Program Success Stories & Outcomes"
+        subtitle="Detailed results and achievements from our community-focused initiatives"
+      />
+
+      {/* Case Studies */}
+      <CaseStudies 
+        title="Real Impact Stories"
+        subtitle="In-depth case studies showing how our programs create lasting community change"
+      />
 
       {/* Related Content */}
       <RelatedContent

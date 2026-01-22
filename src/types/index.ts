@@ -32,6 +32,8 @@ export interface TestimonialAuthor {
   name: string;
   handle: string;
   imageUrl: string;
+  role?: string;
+  location?: string;
 }
 
 export interface Testimonial {
@@ -40,6 +42,19 @@ export interface Testimonial {
   author: TestimonialAuthor;
   rating?: number;
   program?: string;
+  category?: string;
+  date?: string;
+  featured?: boolean;
+}
+
+export interface TestimonialSubmission {
+  name: string;
+  email: string;
+  phone?: string;
+  program: string;
+  testimonial: string;
+  rating: number;
+  allowPublic: boolean;
 }
 
 // Contact interfaces
@@ -98,6 +113,59 @@ export interface StatItem {
   value: string;
   icon?: React.ComponentType<{ className?: string }>;
   description?: string;
+}
+
+// Program Outcomes interfaces
+export interface ProgramMetric {
+  label: string;
+  value: string;
+  icon?: React.ComponentType<{ className?: string }>;
+  change?: string;
+  changeType?: 'positive' | 'negative' | 'neutral';
+}
+
+export interface ProgramOutcome {
+  id: string;
+  title: string;
+  description: string;
+  program: string;
+  timeframe: string;
+  metrics: ProgramMetric[];
+  achievements: string[];
+  image?: string;
+  featured?: boolean;
+}
+
+export interface CaseStudy {
+  id: string;
+  title: string;
+  summary: string;
+  fullStory: string;
+  program: string;
+  location: string;
+  date: string;
+  participants: string;
+  outcomes: string[];
+  image?: string;
+  featured?: boolean;
+}
+
+// Impact Dashboard interfaces
+export interface ImpactData {
+  totalBeneficiaries: number;
+  programsActive: number;
+  successRate: number;
+  communityPartners: number;
+  yearOverYearGrowth: number;
+}
+
+export interface ProgramImpactSummary {
+  programId: string;
+  programName: string;
+  totalParticipants: number;
+  successRate: number;
+  keyMetrics: ProgramMetric[];
+  recentOutcomes: string[];
 }
 
 // Layout interfaces

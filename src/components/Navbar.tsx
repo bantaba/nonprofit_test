@@ -13,6 +13,7 @@ const defaultNavigation: NavigationItem[] = [
   { name: 'Home', href: '/' },
   { name: 'About', href: '/about' },
   { name: 'Programs', href: '/programs' },
+  { name: 'Impact', href: '/impact' },
   { name: 'Announcements', href: '/announcements' },
   { name: 'Testimonials', href: '/testimonials' },
   { name: 'Contact', href: '/contact' },
