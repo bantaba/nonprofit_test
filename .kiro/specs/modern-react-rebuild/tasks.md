@@ -119,7 +119,7 @@
     - Implement click-to-call and email functionality
     - _Requirements: 3.5_
 
-- [-] 6. Content Pages and Social Features
+- [x] 6. Content Pages and Social Features
 
 
 
@@ -139,7 +139,7 @@
     - Create shareable content URLs with tracking parameters
     - _Requirements: 4.4_
 
-  - [ ]* 6.3 Write property test for social sharing
+  - [x]* 6.3 Write property test for social sharing
     - **Property 6: Social sharing functionality**
     - **Validates: Requirements 4.4**
 
