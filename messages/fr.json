@@ -1,0 +1,136 @@
+{
+  "navigation": {
+    "home": "Accueil",
+    "about": "À propos",
+    "programs": "Programmes",
+    "announcements": "Annonces",
+    "testimonials": "Témoignages",
+    "contact": "Contact",
+    "search": "Recherche"
+  },
+  "hero": {
+    "title": "Faire la différence dans les communautés",
+    "description": "The Welfare Team Inc se consacre à l'amélioration des vies grâce à des programmes innovants, à la sensibilisation communautaire et à des initiatives durables qui créent un impact positif durable.",
+    "cta_primary": "Découvrir les programmes",
+    "cta_secondary": "En savoir plus"
+  },
+  "impact": {
+    "title": "Notre impact",
+    "description": "Ensemble, nous créons un changement significatif dans les communautés du monde entier.",
+    "people_helped": "Personnes aidées",
+    "active_programs": "Programmes actifs",
+    "communities_served": "Communautés servies"
+  },
+  "programs": {
+    "title": "Nos programmes",
+    "subtitle": "Des initiatives complètes conçues pour créer un changement positif durable",
+    "education_support": {
+      "title": "Initiative de soutien à l'éducation",
+      "description": "Fournir des bourses, du tutorat et des ressources éducatives pour autonomiser les étudiants et les familles.",
+      "features": {
+        "scholarships": "Programmes de bourses",
+        "tutoring": "Tutorat après l'école",
+        "resources": "Ressources éducatives"
+      }
+    },
+    "safe_housing": {
+      "title": "Programme de logement sécurisé",
+      "description": "Assurer l'accès des familles à un logement sûr et abordable grâce à l'assistance et au plaidoyer.",
+      "features": {
+        "rental_assistance": "Aide au loyer",
+        "housing_advocacy": "Plaidoyer pour le logement",
+        "emergency_shelter": "Abri d'urgence"
+      }
+    },
+    "food_security": {
+      "title": "Réseau de sécurité alimentaire",
+      "description": "Lutter contre la faim grâce aux banques alimentaires, aux programmes de repas et à l'éducation nutritionnelle.",
+      "features": {
+        "food_bank": "Services de banque alimentaire",
+        "meal_programs": "Programmes de repas communautaires",
+        "nutrition_education": "Éducation nutritionnelle"
+      }
+    },
+    "healthcare_access": {
+      "title": "Initiative d'accès aux soins de santé",
+      "description": "Connecter les communautés aux services de santé essentiels et à l'éducation sanitaire.",
+      "features": {
+        "mobile_clinics": "Cliniques de santé mobiles",
+        "health_education": "Programmes d'éducation sanitaire",
+        "medical_assistance": "Assistance médicale"
+      }
+    }
+  },
+  "testimonials": {
+    "title": "Histoires de succès",
+    "subtitle": "Vraies histoires des personnes que nous avons aidées",
+    "read_more": "Lire la suite",
+    "share": "Partager l'histoire",
+    "filter_by_program": "Filtrer par programme",
+    "all_programs": "Tous les programmes"
+  },
+  "contact": {
+    "title": "Contactez-nous",
+    "subtitle": "Prêt à faire la différence ? Contactez-nous pour en savoir plus sur nos programmes ou vous impliquer.",
+    "form": {
+      "name": "Nom",
+      "email": "E-mail",
+      "phone": "Téléphone",
+      "subject": "Sujet",
+      "message": "Message",
+      "program": "Programme d'intérêt",
+      "submit": "Envoyer le message",
+      "sending": "Envoi en cours...",
+      "success": "Message envoyé avec succès !",
+      "error": "Échec de l'envoi du message. Veuillez réessayer."
+    },
+    "validation": {
+      "name_required": "Le nom est requis",
+      "email_required": "L'e-mail est requis",
+      "email_invalid": "Veuillez saisir une adresse e-mail valide",
+      "message_required": "Le message est requis",
+      "message_min": "Le message doit contenir au moins 10 caractères",
+      "phone_invalid": "Veuillez saisir un numéro de téléphone valide"
+    },
+    "info": {
+      "title": "Informations de contact",
+      "address": "Adresse",
+      "phone": "Téléphone",
+      "email": "E-mail",
+      "hours": "Heures de bureau",
+      "hours_value": "Lundi - Vendredi : 9h00 - 17h00"
+    }
+  },
+  "footer": {
+    "tagline": "Faire la différence dans les communautés",
+    "navigation_title": "Navigation",
+    "programs_title": "Programmes",
+    "contact_title": "Informations de contact",
+    "copyright": "Tous droits réservés",
+    "organization": "L'Équipe de Bien-être"
+  },
+  "common": {
+    "loading": "Chargement...",
+    "error": "Une erreur s'est produite",
+    "try_again": "Réessayer",
+    "close": "Fermer",
+    "open": "Ouvrir",
+    "menu": "Menu",
+    "language": "Langue",
+    "search_placeholder": "Rechercher des programmes et services...",
+    "no_results": "Aucun résultat trouvé",
+    "back": "Retour",
+    "next": "Suivant",
+    "previous": "Précédent"
+  },
+  "announcements": {
+    "title": "Dernières annonces",
+    "subtitle": "Restez informé de nos dernières nouvelles et mises à jour de programmes",
+    "read_more": "Lire la suite",
+    "posted_on": "Publié le"
+  },
+  "about": {
+    "title": "À propos de The Welfare Team",
+    "subtitle": "Découvrez notre mission, notre vision et notre engagement envers le bien-être communautaire"
+  }
+}

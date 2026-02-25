@@ -1,13 +1,27 @@
 'use client'
 
 import { useState, useMemo } from 'react'
+import dynamic from 'next/dynamic'
 import { motion } from 'framer-motion'
 import Breadcrumb from '@/components/Breadcrumb'
 import TestimonialFilter from '@/components/TestimonialFilter'
-import TestimonialGrid from '@/components/TestimonialGrid'
-import TestimonialCarousel from '@/components/TestimonialCarousel'
-import TestimonialSubmissionForm from '@/components/TestimonialSubmissionForm'
 import { Testimonial } from '@/types'
+
+// Lazy load non-critical components
+const TestimonialGrid = dynamic(() => import('@/components/TestimonialGrid'), {
+  loading: () => <div className="animate-pulse grid grid-cols-1 gap-8 lg:grid-cols-2"><div className="h-64 bg-gray-200 rounded-lg" /><div className="h-64 bg-gray-200 rounded-lg" /></div>,
+  ssr: true
+})
+
+const TestimonialCarousel = dynamic(() => import('@/components/TestimonialCarousel'), {
+  loading: () => <div className="animate-pulse h-96 bg-gray-200 rounded-lg" />,
+  ssr: true
+})
+
+const TestimonialSubmissionForm = dynamic(() => import('@/components/TestimonialSubmissionForm'), {
+  loading: () => <div className="animate-pulse h-96 bg-gray-200 rounded-lg" />,
+  ssr: false // Form doesn't need SSR
+})
 
 const testimonials: Testimonial[] = [
   {
@@ -98,7 +112,7 @@ const testimonials: Testimonial[] = [
   },
 ]
 
-export default function Testimonials() {
+export default function TestimonialsClient() {
   const [selectedProgram, setSelectedProgram] = useState('')
   const [viewMode, setViewMode] = useState<'grid' | 'carousel'>('grid')
 

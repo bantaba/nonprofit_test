@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { Users, Target, Heart, Award } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 
 const values = [
   {
@@ -26,7 +27,9 @@ const values = [
   },
 ]
 
-export default function About() {
+export default function AboutClient() {
+  const t = useTranslations('about')
+
   return (
     <div className="bg-white">
       {/* Hero section */}
@@ -39,7 +42,7 @@ export default function About() {
               transition={{ duration: 0.6 }}
               className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl"
             >
-              About The Welfare Team
+              {t('title')}
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -47,8 +50,7 @@ export default function About() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mt-6 text-lg leading-8 text-gray-600"
             >
-              Founded with a mission to create positive change, we work tirelessly to improve 
-              lives and strengthen communities through innovative programs and sustainable initiatives.
+              {t('subtitle')}
             </motion.p>
           </div>
         </div>

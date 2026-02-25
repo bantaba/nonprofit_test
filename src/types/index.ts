@@ -96,6 +96,7 @@ export interface ButtonProps extends BaseComponentProps {
   onClick?: () => void;
   href?: string;
   type?: 'button' | 'submit' | 'reset';
+  'aria-label'?: string;
 }
 
 // Card interfaces

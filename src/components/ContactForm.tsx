@@ -187,7 +187,7 @@ export default function ContactForm({ onSubmit, className = '' }: ContactFormPro
   return (
     <div className={`bg-white rounded-lg shadow-lg p-6 ${className}`}>
       {/* Progress Indicator */}
-      <div className="mb-8">
+      <div className="mb-8" role="progressbar" aria-valuenow={currentStep} aria-valuemin={1} aria-valuemax={steps.length} aria-label="Form progress">
         <div className="flex items-center justify-between mb-4">
           {steps.map((step, index) => {
             const Icon = step.icon
@@ -196,34 +196,37 @@ export default function ContactForm({ onSubmit, className = '' }: ContactFormPro
             
             return (
               <div key={step.id} className="flex items-center">
-                <div className={`
-                  flex items-center justify-center w-10 h-10 rounded-full border-2 transition-colors
-                  ${isActive ? 'border-blue-600 bg-blue-600 text-white' : 
-                    isCompleted ? 'border-green-600 bg-green-600 text-white' : 
-                    'border-gray-300 bg-white text-gray-400'}
-                `}>
+                <div 
+                  className={`
+                    flex items-center justify-center w-10 h-10 rounded-full border-2 transition-colors
+                    ${isActive ? 'border-blue-600 bg-blue-600 text-white' : 
+                      isCompleted ? 'border-green-600 bg-green-600 text-white' : 
+                      'border-gray-300 bg-white text-gray-400'}
+                  `}
+                  aria-label={`Step ${step.id}: ${step.title}${isCompleted ? ' - Completed' : isActive ? ' - Current' : ''}`}
+                >
                   {isCompleted ? (
-                    <CheckCircle className="w-5 h-5" />
+                    <CheckCircle className="w-5 h-5" aria-hidden="true" />
                   ) : (
-                    <Icon className="w-5 h-5" />
+                    <Icon className="w-5 h-5" aria-hidden="true" />
                   )}
                 </div>
                 {index < steps.length - 1 && (
                   <div className={`
                     w-16 h-0.5 mx-2 transition-colors
                     ${isCompleted ? 'bg-green-600' : 'bg-gray-300'}
-                  `} />
+                  `} aria-hidden="true" />
                 )}
               </div>
             )
           })}
         </div>
-        <h2 className="text-xl font-semibold text-gray-900">
+        <h2 className="text-xl font-semibold text-gray-900" id="form-step-title">
           {steps[currentStep - 1].title}
         </h2>
       </div>
 
-      <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-6">
+      <form onSubmit={handleSubmit(onFormSubmit)} className="space-y-6" aria-labelledby="form-step-title">
         <AnimatePresence mode="wait">
           <motion.div
             key={currentStep}
@@ -242,11 +245,15 @@ export default function ContactForm({ onSubmit, className = '' }: ContactFormPro
                   <input
                     {...register('name')}
                     type="text"
+                    id="name"
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     placeholder="Enter your full name"
+                    aria-required="true"
+                    aria-invalid={errors.name ? 'true' : 'false'}
+                    aria-describedby={errors.name ? 'name-error' : undefined}
                   />
                   {errors.name && (
-                    <p className="mt-1 text-sm text-red-600">{errors.name.message}</p>
+                    <p id="name-error" className="mt-1 text-sm text-red-600" role="alert">{errors.name.message}</p>
                   )}
                 </div>
 
@@ -257,11 +264,15 @@ export default function ContactForm({ onSubmit, className = '' }: ContactFormPro
                   <input
                     {...register('email')}
                     type="email"
+                    id="email"
                     className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                     placeholder="Enter your email address"
+                    aria-required="true"
+                    aria-invalid={errors.email ? 'true' : 'false'}
+                    aria-describedby={errors.email ? 'email-error' : undefined}
                   />
                   {errors.email && (
-                    <p className="mt-1 text-sm text-red-600">{errors.email.message}</p>
+                    <p id="email-error" className="mt-1 text-sm text-red-600" role="alert">{errors.email.message}</p>
                   )}
                 </div>
 

@@ -1,0 +1,140 @@
+{
+  "navigation": {
+    "home": "Home",
+    "about": "About",
+    "programs": "Programs",
+    "announcements": "Announcements",
+    "testimonials": "Testimonials",
+    "contact": "Contact",
+    "search": "Search"
+  },
+  "hero": {
+    "title": "Making a Difference in Communities",
+    "description": "The Welfare Team Inc is dedicated to improving lives through innovative programs, community outreach, and sustainable initiatives that create lasting positive impact.",
+    "cta_primary": "Explore Programs",
+    "cta_secondary": "Learn More"
+  },
+  "impact": {
+    "title": "Our Impact",
+    "description": "Together, we're creating meaningful change in communities worldwide.",
+    "people_helped": "People Helped",
+    "active_programs": "Active Programs",
+    "communities_served": "Communities Served"
+  },
+  "programs": {
+    "title": "Our Programs",
+    "subtitle": "Comprehensive initiatives designed to create lasting positive change",
+    "education_support": {
+      "title": "Education Support Initiative",
+      "description": "Providing scholarships, tutoring, and educational resources to empower students and families.",
+      "features": {
+        "scholarships": "Scholarship programs",
+        "tutoring": "After-school tutoring",
+        "resources": "Educational resources"
+      }
+    },
+    "safe_housing": {
+      "title": "Safe Housing Program",
+      "description": "Ensuring families have access to safe, affordable housing through assistance and advocacy.",
+      "features": {
+        "rental_assistance": "Rental assistance",
+        "housing_advocacy": "Housing advocacy",
+        "emergency_shelter": "Emergency shelter"
+      }
+    },
+    "food_security": {
+      "title": "Food Security Network",
+      "description": "Addressing hunger through food banks, meal programs, and nutrition education.",
+      "features": {
+        "food_bank": "Food bank services",
+        "meal_programs": "Community meal programs",
+        "nutrition_education": "Nutrition education"
+      }
+    },
+    "healthcare_access": {
+      "title": "Healthcare Access Initiative",
+      "description": "Connecting communities with essential healthcare services and health education.",
+      "features": {
+        "mobile_clinics": "Mobile health clinics",
+        "health_education": "Health education programs",
+        "medical_assistance": "Medical assistance"
+      }
+    }
+  },
+  "testimonials": {
+    "title": "Success Stories",
+    "subtitle": "Real stories from the people we've helped",
+    "read_more": "Read More",
+    "share": "Share Story",
+    "filter_by_program": "Filter by Program",
+    "all_programs": "All Programs"
+  },
+  "contact": {
+    "title": "Get in Touch",
+    "subtitle": "Ready to make a difference? Contact us to learn more about our programs or get involved.",
+    "form": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone",
+      "subject": "Subject",
+      "message": "Message",
+      "program": "Program of Interest",
+      "submit": "Send Message",
+      "sending": "Sending...",
+      "success": "Message sent successfully!",
+      "error": "Failed to send message. Please try again."
+    },
+    "validation": {
+      "name_required": "Name is required",
+      "email_required": "Email is required",
+      "email_invalid": "Please enter a valid email address",
+      "message_required": "Message is required",
+      "message_min": "Message must be at least 10 characters",
+      "phone_invalid": "Please enter a valid phone number"
+    },
+    "info": {
+      "title": "Contact Information",
+      "address": "Address",
+      "phone": "Phone",
+      "email": "Email",
+      "hours": "Office Hours",
+      "hours_value": "Monday - Friday: 9:00 AM - 5:00 PM"
+    }
+  },
+  "footer": {
+    "tagline": "Making a difference in communities",
+    "navigation_title": "Navigation",
+    "programs_title": "Programs",
+    "contact_title": "Contact Info",
+    "copyright": "All rights reserved",
+    "organization": "The Welfare Team"
+  },
+  "common": {
+    "loading": "Loading...",
+    "error": "An error occurred",
+    "try_again": "Try Again",
+    "close": "Close",
+    "open": "Open",
+    "menu": "Menu",
+    "open_menu": "Open menu",
+    "close_menu": "Close menu",
+    "skip_to_main": "Skip to main content",
+    "language": "Language",
+    "search_placeholder": "Search programs and services...",
+    "no_results": "No results found",
+    "back": "Back",
+    "next": "Next",
+    "previous": "Previous",
+    "get_involved": "Get Involved"
+  },
+  "announcements": {
+    "title": "Latest Announcements",
+    "subtitle": "Stay updated with our latest news and program updates",
+    "read_more": "Read More",
+    "posted_on": "Posted on"
+  },
+  "about": {
+    "title": "About The Welfare Team",
+    "subtitle": "Learn about our mission, vision, and commitment to community welfare"
+  }
+}

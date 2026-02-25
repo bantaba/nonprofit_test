@@ -60,7 +60,8 @@ export default function TestimonialCarousel({ testimonials }: TestimonialCarouse
               <img
                 className="h-16 w-16 rounded-full object-cover"
                 src={currentTestimonial.author.imageUrl}
-                alt={currentTestimonial.author.name}
+                alt={`${currentTestimonial.author.name} profile`}
+                data-testid={`testimonial-author-${currentTestimonial.id}`}
               />
               <div className="text-left">
                 <div className="font-semibold text-gray-900 text-lg">

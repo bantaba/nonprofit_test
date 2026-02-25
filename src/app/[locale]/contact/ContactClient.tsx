@@ -1,11 +1,17 @@
 'use client'
 
+import dynamic from 'next/dynamic'
 import Breadcrumb from '@/components/Breadcrumb'
-import ContactForm from '@/components/ContactForm'
 import { ContactInfoCards, defaultContactLocations } from '@/components/ContactInfo'
 import { type ContactFormData } from '@/lib/validations/contact'
 
-export default function Contact() {
+// Lazy load the contact form since it's below the fold
+const ContactForm = dynamic(() => import('@/components/ContactForm'), {
+  loading: () => <div className="animate-pulse h-96 bg-gray-200 rounded-lg" />,
+  ssr: false // Form doesn't need SSR
+})
+
+export default function ContactClient() {
   const handleFormSubmit = async (data: ContactFormData) => {
     const response = await fetch('/api/contact', {
       method: 'POST',

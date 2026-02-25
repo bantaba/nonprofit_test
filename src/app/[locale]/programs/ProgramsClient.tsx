@@ -2,6 +2,7 @@
 
 import { motion } from 'framer-motion'
 import { GraduationCap, Home, Utensils, Heart, Users, Calendar, MapPin } from 'lucide-react'
+import { useTranslations } from 'next-intl'
 import Breadcrumb from '@/components/Breadcrumb'
 import RelatedContent from '@/components/RelatedContent'
 import SocialShare from '@/components/SocialShare'
@@ -77,7 +78,9 @@ const programs = [
   },
 ]
 
-export default function Programs() {
+export default function ProgramsClient() {
+  const t = useTranslations('programs')
+
   return (
     <div className="bg-white">
       {/* Breadcrumb */}
@@ -95,7 +98,7 @@ export default function Programs() {
               transition={{ duration: 0.6 }}
               className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl"
             >
-              Our Programs
+              {t('title')}
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 20 }}
@@ -103,8 +106,7 @@ export default function Programs() {
               transition={{ duration: 0.6, delay: 0.2 }}
               className="mt-6 text-lg leading-8 text-gray-600"
             >
-              Comprehensive initiatives designed to address the most pressing needs in our communities. 
-              Each program is carefully crafted to create sustainable, positive impact.
+              {t('subtitle')}
             </motion.p>
           </div>
         </div>

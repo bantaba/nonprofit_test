@@ -1,6 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { cn } from '@/lib/utils';
+import { imageConfig } from '@/lib/performance';
 import { BaseComponentProps } from '@/types';
 
 interface ResponsiveImageProps extends BaseComponentProps {
@@ -16,10 +17,12 @@ interface ResponsiveImageProps extends BaseComponentProps {
   objectFit?: 'contain' | 'cover' | 'fill' | 'none' | 'scale-down';
   rounded?: 'none' | 'sm' | 'md' | 'lg' | 'xl' | '2xl' | 'full';
   loading?: 'lazy' | 'eager';
+  useCase?: 'thumbnail' | 'standard' | 'high' | 'hero';
 }
 
 /**
  * Responsive Image component with optimized loading and aspect ratio control
+ * Implements performance optimization strategies from Requirements 1.2 and 1.4
  */
 const ResponsiveImage = React.forwardRef<HTMLDivElement, ResponsiveImageProps>(
   ({ 
@@ -30,14 +33,18 @@ const ResponsiveImage = React.forwardRef<HTMLDivElement, ResponsiveImageProps>(
     height,
     fill = false,
     priority = false,
-    quality = 75,
-    sizes = '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw',
+    quality,
+    sizes = imageConfig.sizes.default,
     aspectRatio,
     objectFit = 'cover',
     rounded = 'none',
     loading = 'lazy',
+    useCase = 'standard',
     ...props 
   }, ref) => {
+    // Use quality from config if not explicitly provided
+    const imageQuality = quality ?? imageConfig.quality[useCase]
+    
     const containerStyles = cn(
       'relative overflow-hidden',
       // Aspect ratio classes
@@ -75,10 +82,11 @@ const ResponsiveImage = React.forwardRef<HTMLDivElement, ResponsiveImageProps>(
           height={fill ? undefined : height}
           fill={fill}
           priority={priority}
-          quality={quality}
+          quality={imageQuality}
           sizes={sizes}
           loading={loading}
           className={imageStyles}
+          data-testid={`responsive-image-${alt.replace(/\s+/g, '-').toLowerCase()}`}
         />
       </div>
     );
