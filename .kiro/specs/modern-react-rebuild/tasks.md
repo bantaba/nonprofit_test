@@ -60,7 +60,8 @@
     - Implement fluid typography and spacing systems
     - _Requirements: 1.3_
 
-  - [ ]* 3.4 Write property test for responsive design
+  - [ ] 3.4 Write property test for responsive design
+
     - **Property 2: Responsive design consistency**
     - **Validates: Requirements 1.3, 4.5**
 
@@ -91,7 +92,8 @@
     - Implement related content suggestions
     - _Requirements: 3.4_
 
-  - [ ]* 4.4 Write property test for content discoverability
+  - [ ] 4.4 Write property test for content discoverability
+
     - **Property 5: Content discoverability**
     - **Validates: Requirements 3.4**
 
@@ -157,7 +159,7 @@
 - [x] 7. Checkpoint - Ensure all tests pass
   - Ensure all tests pass, ask the user if questions arise.
 
-- [ ] 8. Internationalization System
+- [x] 8. Internationalization System
   - [x] 8.1 Implement comprehensive i18n system
     - Set up next-intl or react-i18next for internationalization
     - Create translation management system for content
