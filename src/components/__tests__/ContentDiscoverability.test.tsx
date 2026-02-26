@@ -1,0 +1,452 @@
+/**
+ * Property-Based Tests for Content Discoverability
+ * Feature: modern-react-rebuild, Property 5: Content discoverability
+ * Validates: Requirements 3.4
+ */
+
+import { render, screen, fireEvent, cleanup, within } from '@testing-library/react'
+import * as fc from 'fast-check'
+import Navbar from '../Navbar'
+import SearchBar from '../SearchBar'
+import ContentFilter from '../ContentFilter'
+import Breadcrumb from '../Breadcrumb'
+import RelatedContent from '../RelatedContent'
+
+// Mock next-intl hooks
+jest.mock('next-intl', () => ({
+  useTranslations: () => (key: string) => key,
+  useLocale: () => 'en'
+}))
+
+// Mock next/navigation
+jest.mock('next/navigation', () => ({
+  usePathname: () => '/programs',
+  useRouter: () => ({
+    push: jest.fn(),
+    replace: jest.fn(),
+    prefetch: jest.fn()
+  })
+}))
+
+// Custom generators for test data
+const safeStringGenerator = (minLength: number, maxLength: number) =>
+  fc.string({ minLength, maxLength })
+    .filter(s => s.trim().length >= minLength)
+    .filter(s => !/[<>'"&]/.test(s))
+    .map(s => s.replace(/\s+/g, ' ').trim())
+
+const urlPathGenerator = () =>
+  fc.array(
+    fc.string({ minLength: 3, maxLength: 20 })
+      .filter(s => /^[a-z0-9-]+$/.test(s)),
+    { minLength: 1, maxLength: 4 }
+  ).map(segments => '/' + segments.join('/'))
+
+const searchResultGenerator = () =>
+  fc.record({
+    id: fc.uuid(),
+    title: safeStringGenerator(5, 100),
+    description: safeStringGenerator(10, 200),
+    category: fc.constantFrom('Programs', 'Services', 'About', 'Testimonials'),
+    href: urlPathGenerator(),
+    type: fc.constantFrom('program', 'service', 'page')
+  })
+
+const relatedItemGenerator = () =>
+  fc.record({
+    id: fc.uuid(),
+    title: safeStringGenerator(5, 100),
+    description: safeStringGenerator(10, 200),
+    href: urlPathGenerator(),
+    category: fc.constantFrom('Programs', 'Services', 'Testimonials', 'Announcements'),
+    readTime: fc.option(fc.constantFrom('2 min', '5 min', '10 min'), { nil: undefined }),
+    author: fc.option(safeStringGenerator(5, 50), { nil: undefined }),
+    image: fc.option(fc.webUrl(), { nil: undefined }),
+    type: fc.constantFrom('program', 'testimonial', 'announcement', 'page')
+  })
+
+const filterOptionGenerator = () =>
+  fc.record({
+    id: fc.uuid(),
+    label: safeStringGenerator(3, 30),
+    count: fc.option(fc.integer({ min: 0, max: 100 }), { nil: undefined })
+  })
+
+describe('Content Discoverability Property-Based Tests', () => {
+  beforeEach(() => {
+    jest.clearAllMocks()
+  })
+
+  afterEach(() => {
+    cleanup()
+  })
+
+  /**
+   * Property 5: Content discoverability
+   * For any user navigation path, relevant content should be reachable through 
+   * intuitive navigation patterns
+   */
+  test('Property 5: Navigation menu provides accessible links to all major content areas', () => {
+    fc.assert(
+      fc.property(
+        fc.constant({}), // Navbar uses translations, no dynamic props needed
+        () => {
+          const { unmount } = render(<Navbar />)
+          
+          // Verify navigation is present and accessible
+          const nav = screen.getByRole('navigation', { name: /main navigation/i })
+          expect(nav).toBeInTheDocument()
+          
+          // Verify all major navigation links are present and accessible
+          const navLinks = within(nav).getAllByRole('link')
+          expect(navLinks.length).toBeGreaterThan(0)
+          
+          // Each link should have accessible text
+          navLinks.forEach(link => {
+            expect(link).toHaveAttribute('href')
+            const href = link.getAttribute('href')
+            expect(href).toBeTruthy()
+            expect(href).toMatch(/^\//)
+          })
+          
+          unmount()
+        }
+      ),
+      { numRuns: 100 }
+    )
+  })
+
+  test('Property 5: Search functionality filters and displays relevant results for any query', () => {
+    fc.assert(
+      fc.property(
+        fc.record({
+          query: safeStringGenerator(1, 50),
+          results: fc.array(searchResultGenerator(), { minLength: 0, maxLength: 20 }),
+          categories: fc.array(safeStringGenerator(3, 20), { minLength: 1, maxLength: 5 })
+        }),
+        ({ query, results, categories }) => {
+          const mockOnSearch = jest.fn()
+          
+          const { unmount } = render(
+            <SearchBar 
+              onSearch={mockOnSearch}
+              results={results}
+              categories={['All', ...categories]}
+            />
+          )
+          
+          // Find search input
+          const searchInput = screen.getByPlaceholderText(/search/i)
+          expect(searchInput).toBeInTheDocument()
+          
+          // Type query
+          fireEvent.change(searchInput, { target: { value: query } })
+          
+          // Verify search input accepts the query
+          expect(searchInput).toHaveValue(query)
+          
+          // If there are results, verify they can be displayed
+          if (results.length > 0 && query.length > 0) {
+            // Search should trigger callback
+            expect(mockOnSearch).toHaveBeenCalled()
+          }
+          
+          unmount()
+        }
+      ),
+      { numRuns: 100 }
+    )
+  })
+
+  test('Property 5: Content filtering provides intuitive category-based navigation', () => {
+    fc.assert(
+      fc.property(
+        fc.record({
+          categories: fc.array(filterOptionGenerator(), { minLength: 1, maxLength: 10 }),
+          sortOptions: fc.array(
+            fc.record({
+              id: fc.uuid(),
+              label: safeStringGenerator(5, 30),
+              direction: fc.constantFrom('asc', 'desc')
+            }),
+            { minLength: 1, maxLength: 5 }
+          ),
+          selectedCategories: fc.array(fc.uuid(), { maxLength: 3 })
+        }),
+        ({ categories, sortOptions, selectedCategories }) => {
+          const mockOnCategoryChange = jest.fn()
+          const mockOnSortChange = jest.fn()
+          
+          const { unmount } = render(
+            <ContentFilter
+              categories={categories}
+              sortOptions={sortOptions}
+              onCategoryChange={mockOnCategoryChange}
+              onSortChange={mockOnSortChange}
+              selectedCategories={selectedCategories}
+              currentSort={{ by: sortOptions[0].id, direction: sortOptions[0].direction }}
+            />
+          )
+          
+          // Verify filter button is present
+          const filterButton = screen.getByRole('button', { name: /filter/i })
+          expect(filterButton).toBeInTheDocument()
+          
+          // Open filter menu
+          fireEvent.click(filterButton)
+          
+          // Verify categories are displayed
+          categories.forEach(category => {
+            const checkbox = screen.getByRole('checkbox', { name: new RegExp(category.label, 'i') })
+            expect(checkbox).toBeInTheDocument()
+          })
+          
+          // Verify sort options are available
+          const sortSelect = screen.getByRole('combobox')
+          expect(sortSelect).toBeInTheDocument()
+          
+          unmount()
+        }
+      ),
+      { numRuns: 100 }
+    )
+  })
+
+  test('Property 5: Breadcrumb navigation shows clear path hierarchy for any page depth', () => {
+    fc.assert(
+      fc.property(
+        fc.array(
+          fc.record({
+            label: safeStringGenerator(3, 30),
+            href: urlPathGenerator()
+          }),
+          { minLength: 1, maxLength: 5 }
+        ),
+        (breadcrumbItems) => {
+          const { unmount } = render(
+            <Breadcrumb items={breadcrumbItems} showHome={true} />
+          )
+          
+          // Verify breadcrumb navigation is present
+          const breadcrumb = screen.getByRole('navigation', { name: /breadcrumb/i })
+          expect(breadcrumb).toBeInTheDocument()
+          
+          // Verify all breadcrumb items are present
+          const list = within(breadcrumb).getByRole('list')
+          expect(list).toBeInTheDocument()
+          
+          // Verify breadcrumb links are accessible
+          const links = within(breadcrumb).getAllByRole('link')
+          expect(links.length).toBeGreaterThanOrEqual(1) // At least home link
+          
+          // Each link should have valid href
+          links.forEach(link => {
+            expect(link).toHaveAttribute('href')
+            const href = link.getAttribute('href')
+            expect(href).toBeTruthy()
+          })
+          
+          // Last item should be marked as current page
+          const currentPage = screen.getByText(breadcrumbItems[breadcrumbItems.length - 1].label)
+          expect(currentPage).toHaveAttribute('aria-current', 'page')
+          
+          unmount()
+        }
+      ),
+      { numRuns: 100 }
+    )
+  })
+
+  test('Property 5: Related content suggestions provide discoverable navigation paths', () => {
+    fc.assert(
+      fc.property(
+        fc.record({
+          items: fc.array(relatedItemGenerator(), { minLength: 1, maxLength: 10 }),
+          maxItems: fc.integer({ min: 1, max: 6 }),
+          layout: fc.constantFrom('grid', 'list')
+        }),
+        ({ items, maxItems, layout }) => {
+          const { unmount } = render(
+            <RelatedContent
+              items={items}
+              maxItems={maxItems}
+              layout={layout}
+            />
+          )
+          
+          // Verify related content section is present
+          const section = screen.getByRole('region', { name: /related content/i }) || 
+                         screen.getByText(/related content/i).closest('section')
+          expect(section).toBeInTheDocument()
+          
+          // Verify related items are displayed (up to maxItems)
+          const displayedItems = Math.min(items.length, maxItems)
+          const articles = screen.getAllByRole('article')
+          expect(articles.length).toBe(displayedItems)
+          
+          // Each article should have a link
+          articles.forEach(article => {
+            const link = within(article).getByRole('link')
+            expect(link).toBeInTheDocument()
+            expect(link).toHaveAttribute('href')
+          })
+          
+          // Verify category tags are present for discoverability
+          const categoryTags = screen.getAllByText(/programs|services|testimonials|announcements/i)
+          expect(categoryTags.length).toBeGreaterThan(0)
+          
+          unmount()
+        }
+      ),
+      { numRuns: 100 }
+    )
+  })
+
+  test('Property 5: Search results display relevant metadata for content identification', () => {
+    fc.assert(
+      fc.property(
+        fc.record({
+          query: safeStringGenerator(3, 30),
+          results: fc.array(searchResultGenerator(), { minLength: 1, maxLength: 10 })
+        }),
+        ({ query, results }) => {
+          const mockOnSearch = jest.fn()
+          
+          const { unmount } = render(
+            <SearchBar 
+              onSearch={mockOnSearch}
+              results={results}
+            />
+          )
+          
+          // Type query to trigger results
+          const searchInput = screen.getByPlaceholderText(/search/i)
+          fireEvent.change(searchInput, { target: { value: query } })
+          
+          // Verify results are displayed with proper metadata
+          if (results.length > 0) {
+            results.forEach(result => {
+              // Each result should have title
+              const titleElement = screen.getByText(result.title)
+              expect(titleElement).toBeInTheDocument()
+              
+              // Each result should have category tag for identification
+              const categoryElement = screen.getByText(result.category)
+              expect(categoryElement).toBeInTheDocument()
+              
+              // Each result should be a link
+              const link = titleElement.closest('a')
+              expect(link).toHaveAttribute('href', result.href)
+            })
+          }
+          
+          unmount()
+        }
+      ),
+      { numRuns: 100 }
+    )
+  })
+
+  test('Property 5: Filter combinations maintain content discoverability', () => {
+    fc.assert(
+      fc.property(
+        fc.record({
+          categories: fc.array(filterOptionGenerator(), { minLength: 2, maxLength: 8 }),
+          selectedCount: fc.integer({ min: 0, max: 3 })
+        }),
+        ({ categories, selectedCount }) => {
+          const mockOnCategoryChange = jest.fn()
+          const mockOnSortChange = jest.fn()
+          
+          // Select random categories
+          const selectedCategories = categories
+            .slice(0, selectedCount)
+            .map(c => c.id)
+          
+          const sortOptions = [
+            { id: 'date', label: 'Date', direction: 'desc' as const },
+            { id: 'title', label: 'Title', direction: 'asc' as const }
+          ]
+          
+          const { unmount } = render(
+            <ContentFilter
+              categories={categories}
+              sortOptions={sortOptions}
+              onCategoryChange={mockOnCategoryChange}
+              onSortChange={mockOnSortChange}
+              selectedCategories={selectedCategories}
+              currentSort={{ by: 'date', direction: 'desc' }}
+            />
+          )
+          
+          // Verify filter controls are accessible
+          const filterButton = screen.getByRole('button', { name: /filter/i })
+          expect(filterButton).toBeInTheDocument()
+          
+          // If filters are selected, verify they are displayed
+          if (selectedCategories.length > 0) {
+            // Filter count badge should be visible
+            const badge = within(filterButton).getByText(selectedCategories.length.toString())
+            expect(badge).toBeInTheDocument()
+            
+            // Active filters should be displayed
+            const activeFiltersText = screen.getByText(/active filters/i)
+            expect(activeFiltersText).toBeInTheDocument()
+          }
+          
+          // Verify clear filters option is available when filters are open
+          fireEvent.click(filterButton)
+          const clearButton = screen.getByRole('button', { name: /clear all filters/i })
+          expect(clearButton).toBeInTheDocument()
+          
+          unmount()
+        }
+      ),
+      { numRuns: 100 }
+    )
+  })
+
+  test('Property 5: Navigation paths remain consistent across different content types', () => {
+    fc.assert(
+      fc.property(
+        fc.array(
+          fc.record({
+            type: fc.constantFrom('program', 'testimonial', 'announcement', 'page'),
+            id: fc.uuid(),
+            title: safeStringGenerator(5, 80)
+          }),
+          { minLength: 1, maxLength: 5 }
+        ),
+        (contentItems) => {
+          // Create related items from content
+          const relatedItems = contentItems.map(item => ({
+            id: item.id,
+            title: item.title,
+            description: `Description for ${item.title}`,
+            href: `/${item.type}s/${item.id}`,
+            category: item.type.charAt(0).toUpperCase() + item.type.slice(1),
+            type: item.type as 'program' | 'testimonial' | 'announcement' | 'page'
+          }))
+          
+          const { unmount } = render(
+            <RelatedContent items={relatedItems} />
+          )
+          
+          // Verify all content types are navigable
+          relatedItems.forEach(item => {
+            const link = screen.getByRole('link', { name: new RegExp(item.title, 'i') })
+            expect(link).toBeInTheDocument()
+            expect(link).toHaveAttribute('href')
+            
+            // Verify href follows consistent pattern
+            const href = link.getAttribute('href')
+            expect(href).toMatch(/^\/[a-z]+s\/[a-z0-9-]+$/)
+          })
+          
+          unmount()
+        }
+      ),
+      { numRuns: 100 }
+    )
+  })
+})

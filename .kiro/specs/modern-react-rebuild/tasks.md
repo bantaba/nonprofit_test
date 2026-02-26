@@ -92,7 +92,7 @@
     - Implement related content suggestions
     - _Requirements: 3.4_
 
-  - [ ] 4.4 Write property test for content discoverability
+  - [x] 4.4 Write property test for content discoverability
 
     - **Property 5: Content discoverability**
     - **Validates: Requirements 3.4**
