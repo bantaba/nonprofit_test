@@ -80,7 +80,7 @@
     - Create breadcrumb navigation for deeper content pages
     - _Requirements: 1.5, 3.4_
 
-  - [ ] 4.2 Write property test for navigation interactions
+  - [-] 4.2 Write property test for navigation interactions
 
     - **Property 3: Navigation interaction feedback**
     - **Validates: Requirements 1.5**
@@ -112,7 +112,7 @@
     - Create form submission confirmation and email notifications
     - _Requirements: 3.1, 3.2, 6.2_
 
-  - [ ] 5.2 Write property test for form validation
+  - [-] 5.2 Write property test for form validation
 
     - **Property 4: Form validation and submission**
     - **Validates: Requirements 3.2, 6.2**

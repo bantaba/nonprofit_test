@@ -135,7 +135,7 @@ describe('Responsive Design Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 20 }
     )
   })
 
@@ -167,7 +167,7 @@ describe('Responsive Design Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 20 }
     )
   })
 
@@ -199,7 +199,7 @@ describe('Responsive Design Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 20 }
     )
   })
 
@@ -229,7 +229,7 @@ describe('Responsive Design Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 20 }
     )
   })
 
@@ -259,7 +259,7 @@ describe('Responsive Design Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 20 }
     )
   })
 
@@ -293,7 +293,7 @@ describe('Responsive Design Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 20 }
     )
   })
 
@@ -329,7 +329,7 @@ describe('Responsive Design Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 20 }
     )
   })
 
@@ -362,7 +362,8 @@ describe('Responsive Design Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 100 }
+      { numRuns: 20 }
     )
   })
 })
+

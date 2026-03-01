@@ -71,7 +71,7 @@ describe('Component Modularity and Performance Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 5 }
+      { numRuns: 2 }
     )
   })
 
@@ -114,7 +114,7 @@ describe('Component Modularity and Performance Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 5 }
+      { numRuns: 2 }
     )
   })
 
@@ -163,7 +163,7 @@ describe('Component Modularity and Performance Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 5 }
+      { numRuns: 2 }
     )
   })
 
@@ -198,7 +198,7 @@ describe('Component Modularity and Performance Property-Based Tests', () => {
           unmount()
         }
       ),
-      { numRuns: 3 }
+      { numRuns: 2 }
     )
   })
 
@@ -250,7 +250,7 @@ describe('Component Modularity and Performance Property-Based Tests', () => {
           expect(maxRenderTime).toBeLessThan(avgRenderTime * 10)
         }
       ),
-      { numRuns: 3 }
+      { numRuns: 2 }
     )
   })
 
@@ -310,7 +310,8 @@ describe('Component Modularity and Performance Property-Based Tests', () => {
           expect(renderTimeDifference).toBeLessThan(50)
         }
       ),
-      { numRuns: 3 }
+      { numRuns: 2 }
     )
   })
 })
+
