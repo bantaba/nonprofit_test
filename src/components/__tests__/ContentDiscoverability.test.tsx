@@ -175,12 +175,20 @@ describe('Content Discoverability Property-Based Tests', () => {
           selectedCategories: fc.array(fc.uuid(), { maxLength: 3 })
         }),
         ({ categories, sortOptions, selectedCategories }) => {
+          // Deduplicate categories by label to avoid duplicate checkboxes
+          const uniqueCategories = categories.reduce((acc, category) => {
+            if (!acc.find(c => c.label === category.label)) {
+              acc.push(category)
+            }
+            return acc
+          }, [] as typeof categories)
+          
           const mockOnCategoryChange = jest.fn()
           const mockOnSortChange = jest.fn()
           
           const { unmount, container } = render(
             <ContentFilter
-              categories={categories}
+              categories={uniqueCategories}
               sortOptions={sortOptions}
               onCategoryChange={mockOnCategoryChange}
               onSortChange={mockOnSortChange}
@@ -197,7 +205,7 @@ describe('Content Discoverability Property-Based Tests', () => {
           fireEvent.click(filterButton)
           
           // Verify categories are displayed
-          categories.forEach(category => {
+          uniqueCategories.forEach(category => {
             // Escape special regex characters in the label for safe regex matching
             const escapedLabel = category.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
             const checkbox = within(container).getByRole('checkbox', { name: new RegExp(escapedLabel, 'i') })
@@ -301,6 +309,7 @@ describe('Content Discoverability Property-Based Tests', () => {
           expect(categoryTags.length).toBeGreaterThan(0)
           
           unmount()
+          cleanup() // Explicit cleanup to prevent DOM accumulation
         }
       ),
       { numRuns: 100 }
@@ -315,6 +324,8 @@ describe('Content Discoverability Property-Based Tests', () => {
           results: fc.array(searchResultGenerator(), { minLength: 1, maxLength: 10 })
         }),
         ({ query, results }) => {
+          cleanup() // Clean before render to ensure no leftover DOM
+          
           const mockOnSearch = jest.fn()
           
           const { unmount, container } = render(
@@ -471,9 +482,17 @@ describe('Content Discoverability Property-Based Tests', () => {
             // Verify the link href matches one of the expected items
             const matchingItem = relatedItems.find(item => item.href === href)
             expect(matchingItem).toBeDefined()
+            
+            // Verify title is present - escape special regex characters for safe matching
+            if (matchingItem) {
+              // Use exact text match instead of regex to avoid special character issues
+              const titleElement = within(article).getByText(matchingItem.title)
+              expect(titleElement).toBeInTheDocument()
+            }
           })
           
           unmount()
+          cleanup() // Explicit cleanup to prevent DOM accumulation
         }
       ),
       { numRuns: 100 }
