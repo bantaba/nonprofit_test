@@ -49,6 +49,9 @@ jest.mock('framer-motion', () => ({
     button: ({ children, className, ...props }) => (
       <button className={className} {...props}>{children}</button>
     ),
+    nav: ({ children, className, ...props }) => (
+      <nav className={className} {...props}>{children}</nav>
+    ),
   },
   AnimatePresence: ({ children }) => <>{children}</>,
 }))

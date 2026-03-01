@@ -75,10 +75,11 @@ const filterOptionGenerator = () =>
 describe('Content Discoverability Property-Based Tests', () => {
   beforeEach(() => {
     jest.clearAllMocks()
+    cleanup() // Ensure clean state before each test
   })
 
   afterEach(() => {
-    cleanup()
+    cleanup() // Ensure clean state after each test
   })
 
   /**
@@ -177,7 +178,7 @@ describe('Content Discoverability Property-Based Tests', () => {
           const mockOnCategoryChange = jest.fn()
           const mockOnSortChange = jest.fn()
           
-          const { unmount } = render(
+          const { unmount, container } = render(
             <ContentFilter
               categories={categories}
               sortOptions={sortOptions}
@@ -188,8 +189,8 @@ describe('Content Discoverability Property-Based Tests', () => {
             />
           )
           
-          // Verify filter button is present
-          const filterButton = screen.getByRole('button', { name: /filter/i })
+          // Verify filter button is present - use container to scope the query
+          const filterButton = within(container).getByRole('button', { name: /filter/i })
           expect(filterButton).toBeInTheDocument()
           
           // Open filter menu
@@ -197,15 +198,18 @@ describe('Content Discoverability Property-Based Tests', () => {
           
           // Verify categories are displayed
           categories.forEach(category => {
-            const checkbox = screen.getByRole('checkbox', { name: new RegExp(category.label, 'i') })
+            // Escape special regex characters in the label for safe regex matching
+            const escapedLabel = category.label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+            const checkbox = within(container).getByRole('checkbox', { name: new RegExp(escapedLabel, 'i') })
             expect(checkbox).toBeInTheDocument()
           })
           
           // Verify sort options are available
-          const sortSelect = screen.getByRole('combobox')
+          const sortSelect = within(container).getByRole('combobox')
           expect(sortSelect).toBeInTheDocument()
           
           unmount()
+          cleanup() // Explicit cleanup to prevent DOM accumulation
         }
       ),
       { numRuns: 100 }
@@ -274,9 +278,10 @@ describe('Content Discoverability Property-Based Tests', () => {
             />
           )
           
-          // Verify related content section is present
-          const section = screen.getByRole('region', { name: /related content/i }) || 
-                         screen.getByText(/related content/i).closest('section')
+          // Verify related content section is present by finding the heading
+          const heading = screen.getByRole('heading', { name: /related content/i })
+          expect(heading).toBeInTheDocument()
+          const section = heading.closest('section')
           expect(section).toBeInTheDocument()
           
           // Verify related items are displayed (up to maxItems)
@@ -312,35 +317,51 @@ describe('Content Discoverability Property-Based Tests', () => {
         ({ query, results }) => {
           const mockOnSearch = jest.fn()
           
-          const { unmount } = render(
+          const { unmount, container } = render(
             <SearchBar 
               onSearch={mockOnSearch}
               results={results}
             />
           )
           
-          // Type query to trigger results
-          const searchInput = screen.getByPlaceholderText(/search/i)
+          // Type query to trigger results - use container to ensure we get the right input
+          const searchInput = within(container).getByPlaceholderText(/search/i)
           fireEvent.change(searchInput, { target: { value: query } })
           
-          // Verify results are displayed with proper metadata
-          if (results.length > 0) {
-            results.forEach(result => {
+          // Verify search input accepts the query
+          expect(searchInput).toHaveValue(query)
+          
+          // Verify search callback was triggered
+          if (query.length > 0) {
+            expect(mockOnSearch).toHaveBeenCalled()
+          }
+          
+          // Verify results that match the query are displayed with proper metadata
+          const matchingResults = results.filter(result => 
+            result.title.toLowerCase().includes(query.toLowerCase()) ||
+            result.description.toLowerCase().includes(query.toLowerCase())
+          )
+          
+          if (matchingResults.length > 0) {
+            matchingResults.forEach(result => {
               // Each result should have title
               const titleElement = screen.getByText(result.title)
               expect(titleElement).toBeInTheDocument()
               
               // Each result should have category tag for identification
-              const categoryElement = screen.getByText(result.category)
-              expect(categoryElement).toBeInTheDocument()
-              
-              // Each result should be a link
+              // Use within to scope to the specific result
               const link = titleElement.closest('a')
+              expect(link).toBeInTheDocument()
               expect(link).toHaveAttribute('href', result.href)
+              
+              // Verify category is within the same result link
+              const categoryElement = within(link!).getByText(result.category)
+              expect(categoryElement).toBeInTheDocument()
             })
           }
           
           unmount()
+          cleanup() // Explicit cleanup to prevent DOM accumulation
         }
       ),
       { numRuns: 100 }
@@ -368,7 +389,7 @@ describe('Content Discoverability Property-Based Tests', () => {
             { id: 'title', label: 'Title', direction: 'asc' as const }
           ]
           
-          const { unmount } = render(
+          const { unmount, container } = render(
             <ContentFilter
               categories={categories}
               sortOptions={sortOptions}
@@ -379,8 +400,8 @@ describe('Content Discoverability Property-Based Tests', () => {
             />
           )
           
-          // Verify filter controls are accessible
-          const filterButton = screen.getByRole('button', { name: /filter/i })
+          // Verify filter controls are accessible - use container to scope the query
+          const filterButton = within(container).getByRole('button', { name: /filter/i })
           expect(filterButton).toBeInTheDocument()
           
           // If filters are selected, verify they are displayed
@@ -390,16 +411,17 @@ describe('Content Discoverability Property-Based Tests', () => {
             expect(badge).toBeInTheDocument()
             
             // Active filters should be displayed
-            const activeFiltersText = screen.getByText(/active filters/i)
+            const activeFiltersText = within(container).getByText(/active filters/i)
             expect(activeFiltersText).toBeInTheDocument()
           }
           
           // Verify clear filters option is available when filters are open
           fireEvent.click(filterButton)
-          const clearButton = screen.getByRole('button', { name: /clear all filters/i })
+          const clearButton = within(container).getByRole('button', { name: /clear all filters/i })
           expect(clearButton).toBeInTheDocument()
           
           unmount()
+          cleanup() // Explicit cleanup to prevent DOM accumulation
         }
       ),
       { numRuns: 100 }
@@ -432,15 +454,23 @@ describe('Content Discoverability Property-Based Tests', () => {
             <RelatedContent items={relatedItems} />
           )
           
-          // Verify all content types are navigable
-          relatedItems.forEach(item => {
-            const link = screen.getByRole('link', { name: new RegExp(item.title, 'i') })
+          // Verify all content types are navigable by checking articles
+          const articles = screen.getAllByRole('article')
+          expect(articles.length).toBe(Math.min(relatedItems.length, 3)) // maxItems default is 3
+          
+          // Verify each article has a link with proper href pattern
+          articles.forEach((article, index) => {
+            const link = within(article).getByRole('link')
             expect(link).toBeInTheDocument()
             expect(link).toHaveAttribute('href')
             
             // Verify href follows consistent pattern
             const href = link.getAttribute('href')
             expect(href).toMatch(/^\/[a-z]+s\/[a-z0-9-]+$/)
+            
+            // Verify the link href matches one of the expected items
+            const matchingItem = relatedItems.find(item => item.href === href)
+            expect(matchingItem).toBeDefined()
           })
           
           unmount()
