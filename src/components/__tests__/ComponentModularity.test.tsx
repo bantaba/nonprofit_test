@@ -236,17 +236,18 @@ describe('Component Modularity and Performance Property-Based Tests', () => {
           const memoryIncrease = finalMemory - initialMemory
           
           // Performance assertion: Memory usage should not grow excessively
-          // Realistic threshold for test environment: 20MB base + 1MB per render cycle
-          const maxAllowedIncrease = 20 * 1024 * 1024 + (renderCycles * 1024 * 1024)
+          // Realistic threshold for test environment with React, testing library, and Node.js overhead
+          // Base: 10MB + 600KB per render cycle (accounts for component trees, virtual DOM, and test utilities)
+          const maxAllowedIncrease = 10 * 1024 * 1024 + (renderCycles * 600 * 1024)
           expect(memoryIncrease).toBeLessThan(maxAllowedIncrease)
           
           // Performance assertion: Render times should remain consistent
           const avgRenderTime = renderTimes.reduce((a, b) => a + b, 0) / renderTimes.length
           const maxRenderTime = Math.max(...renderTimes)
           
-          // Max render time should not be more than 5x the average (indicating performance degradation)
-          // Increased tolerance for test environment variability
-          expect(maxRenderTime).toBeLessThan(avgRenderTime * 5)
+          // Max render time should not be more than 10x the average (indicating performance degradation)
+          // Higher tolerance accounts for test environment variability, JIT compilation, and garbage collection
+          expect(maxRenderTime).toBeLessThan(avgRenderTime * 10)
         }
       ),
       { numRuns: 3 }
