@@ -2,18 +2,10 @@
 
 import Link from 'next/link'
 import { Heart, Mail, Phone, MapPin, Facebook, Twitter, Instagram, Linkedin } from 'lucide-react'
+import { useLocale } from 'next-intl'
 import { Container } from '@/components/ui'
 import { formatPhoneNumber } from '@/lib/utils'
-import { QuickContact } from '@/components/ContactInfo'
 import { BaseComponentProps, NavigationItem, SocialLink, ContactInfo } from '@/types'
-
-const defaultNavigation: NavigationItem[] = [
-  { name: 'About', href: '/about' },
-  { name: 'Programs', href: '/programs' },
-  { name: 'Announcements', href: '/announcements' },
-  { name: 'Testimonials', href: '/testimonials' },
-  { name: 'Contact', href: '/contact' },
-];
 
 const defaultSocialLinks: SocialLink[] = [
   { name: 'Facebook', href: '#', icon: Facebook },
@@ -33,18 +25,9 @@ const defaultContactInfo: ContactInfo = {
   }
 };
 
-const defaultPrograms = [
-  { name: 'Education Support', href: '/programs' },
-  { name: 'Housing Assistance', href: '/programs' },
-  { name: 'Food Security', href: '/programs' },
-  { name: 'Healthcare Access', href: '/programs' },
-];
-
 interface FooterProps extends BaseComponentProps {
-  navigation?: NavigationItem[];
   socialLinks?: SocialLink[];
   contactInfo?: ContactInfo;
-  programs?: NavigationItem[];
   logo?: {
     text: string;
     href: string;
@@ -55,13 +38,11 @@ interface FooterProps extends BaseComponentProps {
 }
 
 /**
- * Footer component with customizable navigation, contact info, and social links
+ * Footer component with locale-aware navigation links
  */
 export default function Footer({
-  navigation = defaultNavigation,
   socialLinks = defaultSocialLinks,
   contactInfo = defaultContactInfo,
-  programs = defaultPrograms,
   logo = {
     text: "The Welfare Team",
     href: "/",
@@ -71,6 +52,24 @@ export default function Footer({
   copyrightText = "© 2024 The Welfare Team Inc. All rights reserved.",
   className
 }: FooterProps) {
+  const locale = useLocale()
+  const lp = (path: string) => `/${locale}${path}`
+
+  const navigation: NavigationItem[] = [
+    { name: 'About', href: lp('/about') },
+    { name: 'Programs', href: lp('/programs') },
+    { name: 'Announcements', href: lp('/announcements') },
+    { name: 'Testimonials', href: lp('/testimonials') },
+    { name: 'Contact', href: lp('/contact') },
+  ]
+
+  const programs: NavigationItem[] = [
+    { name: 'Education Support', href: lp('/programs') },
+    { name: 'Housing Assistance', href: lp('/programs') },
+    { name: 'Food Security', href: lp('/programs') },
+    { name: 'Healthcare Access', href: lp('/programs') },
+  ]
+
   return (
     <footer className={`bg-gray-900 ${className || ''}`} aria-labelledby="footer-heading">
       <h2 id="footer-heading" className="sr-only">
@@ -128,7 +127,7 @@ export default function Footer({
                 <ul role="list" className="mt-6 space-y-4">
                   <li className="flex items-center space-x-2">
                     <Mail className="h-4 w-4 text-gray-400" />
-                    <a 
+                    <a
                       href={`mailto:${contactInfo.email}`}
                       className="text-sm leading-6 text-gray-300 hover:text-white"
                     >
@@ -137,7 +136,7 @@ export default function Footer({
                   </li>
                   <li className="flex items-center space-x-2">
                     <Phone className="h-4 w-4 text-gray-400" />
-                    <a 
+                    <a
                       href={`tel:${contactInfo.phone}`}
                       className="text-sm leading-6 text-gray-300 hover:text-white"
                     >

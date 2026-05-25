@@ -41,19 +41,23 @@ export default function Navbar({
   const t = useTranslations('navigation')
   const tCommon = useTranslations('common')
 
+  // Build locale-aware href: always prefix with locale
+  const localePath = (path: string) =>
+    path === '/' ? `/${locale}` : `/${locale}${path}`
+
   // Create navigation items with translations
   const navigation: NavigationItem[] = [
-    { name: t('home'), href: `/${locale === 'en' ? '' : locale}` },
-    { name: t('about'), href: `/${locale === 'en' ? '' : locale}${locale === 'en' ? '' : '/'}about` },
-    { name: t('programs'), href: `/${locale === 'en' ? '' : locale}${locale === 'en' ? '' : '/'}programs` },
-    { name: t('announcements'), href: `/${locale === 'en' ? '' : locale}${locale === 'en' ? '' : '/'}announcements` },
-    { name: t('testimonials'), href: `/${locale === 'en' ? '' : locale}${locale === 'en' ? '' : '/'}testimonials` },
-    { name: t('contact'), href: `/${locale === 'en' ? '' : locale}${locale === 'en' ? '' : '/'}contact` },
+    { name: t('home'), href: localePath('/') },
+    { name: t('about'), href: localePath('/about') },
+    { name: t('programs'), href: localePath('/programs') },
+    { name: t('announcements'), href: localePath('/announcements') },
+    { name: t('testimonials'), href: localePath('/testimonials') },
+    { name: t('contact'), href: localePath('/contact') },
   ];
 
   const ctaButton = {
     text: tCommon('get_involved') || 'Get Involved',
-    href: `/${locale === 'en' ? '' : locale}${locale === 'en' ? '' : '/'}contact`
+    href: localePath('/contact')
   };
 
   return (
@@ -90,7 +94,7 @@ export default function Navbar({
         
         <div className="hidden lg:flex lg:gap-x-12" role="navigation" aria-label="Primary navigation">
           {navigation.map((item) => {
-            const isActive = pathname === item.href || (item.href === `/${locale === 'en' ? '' : locale}` && pathname === `/${locale}`)
+            const isActive = pathname === item.href
             return (
               <Link
                 key={item.name}
@@ -174,7 +178,7 @@ export default function Navbar({
                   <nav className="space-y-2 py-6" aria-label="Mobile navigation">
                     <h2 id="mobile-menu-title" className="sr-only">Main navigation</h2>
                     {navigation.map((item) => {
-                      const isActive = pathname === item.href || (item.href === `/${locale === 'en' ? '' : locale}` && pathname === `/${locale}`)
+                      const isActive = pathname === item.href
                       return (
                         <Link
                           key={item.name}
