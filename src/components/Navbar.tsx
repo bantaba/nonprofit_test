@@ -78,7 +78,13 @@ export default function Navbar() {
           })}
         </div>
 
-        <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:space-x-6">
+        <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:space-x-4">
+          <a
+            href="/donate"
+            className="rounded-md bg-green-600 px-4 py-2 text-sm font-semibold text-white hover:bg-green-500 transition-colors"
+          >
+            Donate
+          </a>
           <Button href="/contact" variant="primary">
             Get Involved
           </Button>
@@ -145,7 +151,14 @@ export default function Navbar() {
                       )
                     })}
                   </nav>
-                  <div className="py-6">
+                  <div className="py-6 space-y-2">
+                    <Link
+                      href="/donate"
+                      className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-white bg-green-600 hover:bg-green-500 text-center"
+                      onClick={() => setMobileMenuOpen(false)}
+                    >
+                      Donate
+                    </Link>
                     <Link
                       href="/contact"
                       className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"

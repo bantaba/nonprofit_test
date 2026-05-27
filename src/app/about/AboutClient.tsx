@@ -79,6 +79,44 @@ export default function AboutClient() {
         </div>
       </div>
 
+      {/* Vision section */}
+      <div className="bg-primary-600">
+        <div className="mx-auto max-w-7xl px-6 lg:px-8 py-24 sm:py-32">
+          <div className="mx-auto max-w-2xl lg:mx-0">
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6 }}
+              viewport={{ once: true }}
+              className="text-base font-semibold leading-7 text-primary-200"
+            >
+              Our Vision
+            </motion.p>
+            <motion.h2
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              viewport={{ once: true }}
+              className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl"
+            >
+              A world where every person thrives
+            </motion.h2>
+            <motion.p
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.2 }}
+              viewport={{ once: true }}
+              className="mt-6 text-lg leading-8 text-primary-100"
+            >
+              We envision a future where no individual or family is left behind — where access to
+              education, safe housing, nutritious food, and quality healthcare is not a privilege
+              but a universal reality. Through sustained community investment, strategic partnerships,
+              and compassionate action, we are building the foundation for generations to flourish.
+            </motion.p>
+          </div>
+        </div>
+      </div>
+
       {/* Values section */}
       <div className="bg-gray-50 py-24 sm:py-32">
         <div className="mx-auto max-w-7xl px-6 lg:px-8">
