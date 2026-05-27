@@ -1,28 +1,50 @@
-import { redirect } from 'next/navigation'
-import { headers } from 'next/headers'
+'use client'
 
-const locales = ['en', 'ar', 'fr'] as const
-type Locale = typeof locales[number]
+import dynamic from 'next/dynamic'
+import Hero from '@/components/Hero'
+import { motion } from 'framer-motion'
 
-function detectLocale(): Locale {
-  const headersList = headers()
-  const acceptLanguage = headersList.get('accept-language') || ''
+const ProgramsPreview = dynamic(() => import('@/components/ProgramsPreview'), {
+  loading: () => <div className="py-20 bg-gray-50 animate-pulse"><div className="h-96 bg-gray-200 rounded-lg mx-auto max-w-7xl" /></div>,
+  ssr: true
+})
 
-  // Parse Accept-Language header, e.g. "ar,en-US;q=0.9,en;q=0.8"
-  const preferred = acceptLanguage
-    .split(',')
-    .map((part) => part.split(';')[0].trim().slice(0, 2).toLowerCase())
+const TestimonialsPreview = dynamic(() => import('@/components/TestimonialsPreview'), {
+  loading: () => <div className="py-20 animate-pulse"><div className="h-96 bg-gray-200 rounded-lg mx-auto max-w-7xl" /></div>,
+  ssr: true
+})
 
-  for (const lang of preferred) {
-    if (locales.includes(lang as Locale)) {
-      return lang as Locale
-    }
-  }
+const CTA = dynamic(() => import('@/components/CTA'), {
+  loading: () => <div className="py-12 animate-pulse"><div className="h-48 bg-gray-200 rounded-lg mx-auto max-w-7xl" /></div>,
+  ssr: true
+})
 
-  return 'en'
-}
+export default function Home() {
+  return (
+    <div className="overflow-hidden">
+      <Hero />
 
-export default function RootPage() {
-  const locale = detectLocale()
-  redirect(`/${locale}`)
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+        className="py-20 bg-gray-50"
+      >
+        <ProgramsPreview />
+      </motion.section>
+
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+        className="py-20"
+      >
+        <TestimonialsPreview />
+      </motion.section>
+
+      <CTA />
+    </div>
+  )
 }

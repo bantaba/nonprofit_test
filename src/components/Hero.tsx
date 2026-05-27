@@ -2,51 +2,18 @@
 
 import { motion } from 'framer-motion'
 import { ArrowRight, Users, Heart, Target } from 'lucide-react'
-import { useTranslations } from 'next-intl'
 import { Button, Container } from '@/components/ui'
 import { animationVariants } from '@/lib/utils'
 import { BaseComponentProps, StatItem } from '@/types'
 
-interface HeroProps extends BaseComponentProps {
-  title?: string;
-  subtitle?: string;
-  description?: string;
-  primaryButtonText?: string;
-  primaryButtonHref?: string;
-  secondaryButtonText?: string;
-  secondaryButtonHref?: string;
-  stats?: StatItem[];
-}
+interface HeroProps extends BaseComponentProps {}
 
-/**
- * Hero section component with internationalization support
- */
-export default function Hero({
-  className
-}: HeroProps) {
-  const t = useTranslations('hero')
-  const tImpact = useTranslations('impact')
-
+export default function Hero({ className }: HeroProps) {
   const defaultStats: StatItem[] = [
-    {
-      label: tImpact('people_helped'),
-      value: '10,000+',
-      icon: Users,
-      description: 'Individuals and families supported'
-    },
-    {
-      label: tImpact('active_programs'),
-      value: '25+',
-      icon: Heart,
-      description: 'Ongoing community initiatives'
-    },
-    {
-      label: tImpact('communities_served'),
-      value: '50+',
-      icon: Target,
-      description: 'Local and international locations'
-    }
-  ];
+    { label: 'People Helped', value: '10,000+', icon: Users, description: 'Individuals and families supported' },
+    { label: 'Active Programs', value: '25+', icon: Heart, description: 'Ongoing community initiatives' },
+    { label: 'Communities Served', value: '50+', icon: Target, description: 'Local and international locations' },
+  ]
 
   return (
     <div className="relative isolate px-6 pt-14 lg:px-8">
@@ -69,7 +36,7 @@ export default function Hero({
             {...animationVariants.fadeInUp}
             className="text-4xl font-bold tracking-tight text-gray-900 sm:text-6xl"
           >
-            {t('title')}
+            Making a Difference in Communities
           </motion.h1>
           
           <motion.p
@@ -78,7 +45,7 @@ export default function Hero({
             transition={{ duration: 0.6, delay: 0.2 }}
             className="mt-6 text-lg leading-8 text-gray-600"
           >
-            {t('description')}
+            The Welfare Team Inc is dedicated to improving lives through innovative programs, community outreach, and sustainable initiatives that create lasting positive impact.
           </motion.p>
           
           <motion.div
@@ -88,11 +55,11 @@ export default function Hero({
             className="mt-10 flex items-center justify-center gap-x-6"
           >
             <Button href="/programs" variant="primary">
-              {t('cta_primary')}
+              Explore Programs
               <ArrowRight className="h-4 w-4" />
             </Button>
             <Button href="/about" variant="ghost">
-              {t('cta_secondary')} <span aria-hidden="true">→</span>
+              Learn More <span aria-hidden="true">→</span>
             </Button>
           </motion.div>
         </div>
@@ -108,10 +75,10 @@ export default function Hero({
         >
           <div className="text-center">
             <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-              {tImpact('title')}
+              Our Impact
             </h2>
             <p className="mt-4 text-lg leading-8 text-gray-600">
-              {tImpact('description')}
+              Together, we're creating meaningful change in communities worldwide.
             </p>
           </div>
           <dl className="mt-16 grid grid-cols-1 gap-0.5 overflow-hidden rounded-2xl text-center sm:grid-cols-2 lg:grid-cols-3">

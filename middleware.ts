@@ -1,15 +1,11 @@
-import createMiddleware from 'next-intl/middleware';
+import { NextResponse } from 'next/server'
+import type { NextRequest } from 'next/server'
 
-export default createMiddleware({
-  locales: ['en', 'ar', 'fr'],
-  defaultLocale: 'en',
-  localePrefix: 'always',
-  localeDetection: true
-});
+// No locale routing needed — English only
+export function middleware(request: NextRequest) {
+  return NextResponse.next()
+}
 
 export const config = {
-  matcher: [
-    '/',
-    '/((?!_next|_vercel|api|.*\\.[^/]*$).*)'
-  ]
-};
+  matcher: []
+}

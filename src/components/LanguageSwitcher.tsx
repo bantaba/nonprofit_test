@@ -6,11 +6,10 @@ import { useLocale, useTranslations } from 'next-intl'
 import { ChevronDownIcon, GlobeAltIcon } from '@heroicons/react/24/outline'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const locales = ['en', 'ar', 'fr'];
+const locales = ['en', 'fr'];
 
 const languages = [
   { code: 'en', name: 'English', nativeName: 'English', flag: '🇺🇸' },
-  { code: 'ar', name: 'Arabic', nativeName: 'العربية', flag: '🇸🇦' },
   { code: 'fr', name: 'French', nativeName: 'Français', flag: '🇫🇷' }
 ] as const
 

@@ -12,7 +12,7 @@ import AccessibilityMenu from '@/components/AccessibilityMenu'
 import { generateMultilingualMetadata, generateOrganizationStructuredData } from '@/lib/metadata'
 
 const inter = Inter({ subsets: ['latin', 'latin-ext'] })
-const locales = ['en', 'ar', 'fr'];
+const locales = ['en', 'fr'];
 
 export async function generateMetadata({
   params: { locale }
@@ -52,7 +52,7 @@ export default async function LocaleLayout({
   const messages = await getMessages();
 
   return (
-    <html lang={locale} dir={locale === 'ar' ? 'rtl' : 'ltr'}>
+    <html lang={locale} dir="ltr">
       <body className={inter.className}>
         <NextIntlClientProvider messages={messages}>
           <LoadingProgress />

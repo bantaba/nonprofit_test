@@ -3,95 +3,54 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-import { useTranslations, useLocale } from 'next-intl'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, Heart } from 'lucide-react'
 import { Button } from '@/components/ui'
-import { QuickContact } from '@/components/ContactInfo'
-import LanguageSwitcher from '@/components/LanguageSwitcher'
-import { BaseComponentProps, NavigationItem } from '@/types'
 
-interface NavbarProps extends BaseComponentProps {
-  navigation?: NavigationItem[];
-  logo?: {
-    text: string;
-    href: string;
-    icon?: React.ComponentType<{ className?: string }>;
-  };
-  ctaButton?: {
-    text: string;
-    href: string;
-  };
-}
+const navigation = [
+  { name: 'Home', href: '/' },
+  { name: 'About', href: '/about' },
+  { name: 'Programs', href: '/programs' },
+  { name: 'Announcements', href: '/announcements' },
+  { name: 'Testimonials', href: '/testimonials' },
+  { name: 'Contact', href: '/contact' },
+]
 
-/**
- * Navigation bar component with responsive mobile menu and internationalization support
- */
-export default function Navbar({
-  logo = {
-    text: "The Welfare Team",
-    href: "/",
-    icon: Heart
-  },
-  className
-}: NavbarProps) {
+export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const pathname = usePathname()
-  const locale = useLocale()
-  const t = useTranslations('navigation')
-  const tCommon = useTranslations('common')
-
-  // Build locale-aware href: always prefix with locale
-  const localePath = (path: string) =>
-    path === '/' ? `/${locale}` : `/${locale}${path}`
-
-  // Create navigation items with translations
-  const navigation: NavigationItem[] = [
-    { name: t('home'), href: localePath('/') },
-    { name: t('about'), href: localePath('/about') },
-    { name: t('programs'), href: localePath('/programs') },
-    { name: t('announcements'), href: localePath('/announcements') },
-    { name: t('testimonials'), href: localePath('/testimonials') },
-    { name: t('contact'), href: localePath('/contact') },
-  ];
-
-  const ctaButton = {
-    text: tCommon('get_involved') || 'Get Involved',
-    href: localePath('/contact')
-  };
 
   return (
     <header className="bg-white shadow-sm sticky top-0 z-50" role="banner">
       <a href="#main-content" className="skip-to-main">
-        {tCommon('skip_to_main') || 'Skip to main content'}
+        Skip to main content
       </a>
       <nav className="mx-auto flex max-w-7xl items-center justify-between p-6 lg:px-8" aria-label="Main navigation">
         <div className="flex lg:flex-1">
-          <Link 
-            href={logo.href} 
+          <Link
+            href="/"
             className="-m-1.5 p-1.5 flex items-center space-x-2"
-            aria-label={`${logo.text} - Home`}
+            aria-label="The Welfare Team - Home"
           >
-            {logo.icon && <logo.icon className="h-8 w-8 text-primary-600" aria-hidden="true" />}
-            <span className="text-xl font-bold text-gray-900">{logo.text}</span>
+            <Heart className="h-8 w-8 text-primary-600" aria-hidden="true" />
+            <span className="text-xl font-bold text-gray-900">The Welfare Team</span>
           </Link>
         </div>
-        
+
         <div className="flex lg:hidden items-center space-x-2">
-          <LanguageSwitcher />
           <button
             type="button"
             className="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
             onClick={() => setMobileMenuOpen(true)}
-            aria-label={tCommon('open_menu') || 'Open menu'}
+            aria-label="Open menu"
             aria-expanded={mobileMenuOpen}
             aria-controls="mobile-menu"
           >
-            <span className="sr-only">{tCommon('menu')}</span>
+            <span className="sr-only">Menu</span>
             <Menu className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
-        
+
         <div className="hidden lg:flex lg:gap-x-12" role="navigation" aria-label="Primary navigation">
           {navigation.map((item) => {
             const isActive = pathname === item.href
@@ -100,9 +59,7 @@ export default function Navbar({
                 key={item.name}
                 href={item.href}
                 className={`relative text-sm font-semibold leading-6 transition-colors duration-200 ${
-                  isActive 
-                    ? 'text-blue-600' 
-                    : 'text-gray-900 hover:text-blue-600'
+                  isActive ? 'text-blue-600' : 'text-gray-900 hover:text-blue-600'
                 }`}
                 aria-current={isActive ? 'page' : undefined}
               >
@@ -112,7 +69,7 @@ export default function Navbar({
                     layoutId="navbar-indicator"
                     className="absolute -bottom-1 left-0 right-0 h-0.5 bg-blue-600 rounded-full"
                     initial={false}
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                    transition={{ type: 'spring', stiffness: 380, damping: 30 }}
                     aria-hidden="true"
                   />
                 )}
@@ -120,20 +77,14 @@ export default function Navbar({
             )
           })}
         </div>
-        
+
         <div className="hidden lg:flex lg:flex-1 lg:justify-end lg:items-center lg:space-x-6">
-          <LanguageSwitcher />
-          <QuickContact 
-            phone="(555) 123-4567" 
-            email="info@thewelfareteaminc.org"
-            className="mr-4"
-          />
-          <Button href={ctaButton.href} variant="primary">
-            {ctaButton.text}
+          <Button href="/contact" variant="primary">
+            Get Involved
           </Button>
         </div>
       </nav>
-      
+
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
@@ -145,7 +96,7 @@ export default function Navbar({
             aria-modal="true"
             aria-labelledby="mobile-menu-title"
           >
-            <div className="fixed inset-0 z-50" aria-hidden="true"></div>
+            <div className="fixed inset-0 z-50" aria-hidden="true" />
             <motion.div
               id="mobile-menu"
               initial={{ x: '100%' }}
@@ -155,21 +106,21 @@ export default function Navbar({
               className="fixed inset-y-0 right-0 z-50 w-full overflow-y-auto bg-white px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10"
             >
               <div className="flex items-center justify-between">
-                <Link 
-                  href={logo.href} 
+                <Link
+                  href="/"
                   className="-m-1.5 p-1.5 flex items-center space-x-2"
-                  aria-label={`${logo.text} - Home`}
+                  aria-label="The Welfare Team - Home"
                 >
-                  {logo.icon && <logo.icon className="h-8 w-8 text-primary-600" aria-hidden="true" />}
-                  <span className="text-xl font-bold text-gray-900">{logo.text}</span>
+                  <Heart className="h-8 w-8 text-primary-600" aria-hidden="true" />
+                  <span className="text-xl font-bold text-gray-900">The Welfare Team</span>
                 </Link>
                 <button
                   type="button"
                   className="-m-2.5 rounded-md p-2.5 text-gray-700 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-blue-500"
                   onClick={() => setMobileMenuOpen(false)}
-                  aria-label={tCommon('close_menu') || 'Close menu'}
+                  aria-label="Close menu"
                 >
-                  <span className="sr-only">{tCommon('close')}</span>
+                  <span className="sr-only">Close</span>
                   <X className="h-6 w-6" aria-hidden="true" />
                 </button>
               </div>
@@ -184,9 +135,7 @@ export default function Navbar({
                           key={item.name}
                           href={item.href}
                           className={`-mx-3 block rounded-lg px-3 py-2 text-base font-semibold leading-7 transition-colors duration-200 ${
-                            isActive 
-                              ? 'text-blue-600 bg-blue-50' 
-                              : 'text-gray-900 hover:bg-gray-50'
+                            isActive ? 'text-blue-600 bg-blue-50' : 'text-gray-900 hover:bg-gray-50'
                           }`}
                           onClick={() => setMobileMenuOpen(false)}
                           aria-current={isActive ? 'page' : undefined}
@@ -198,11 +147,11 @@ export default function Navbar({
                   </nav>
                   <div className="py-6">
                     <Link
-                      href={ctaButton.href}
+                      href="/contact"
                       className="-mx-3 block rounded-lg px-3 py-2.5 text-base font-semibold leading-7 text-gray-900 hover:bg-gray-50"
                       onClick={() => setMobileMenuOpen(false)}
                     >
-                      {ctaButton.text}
+                      Get Involved
                     </Link>
                   </div>
                 </div>
